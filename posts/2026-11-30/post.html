@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:radial-gradient(circle at 50% 28%,#2a1d06 0%,#0d0d0f 48%,#000 100%);font-family:Inter,sans-serif;color:#fff;position:relative}
+.rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 30%,rgba(245,197,66,.06) 0 6deg,transparent 6deg 14deg);}
+.cf{position:absolute;width:16px;height:38px;border-radius:4px;opacity:.85}
+.logo{position:absolute;left:330px;top:44px;height:100px;width:420px;overflow:hidden;background:#0a0a0b;border-radius:58px;display:flex;align-items:center;justify-content:center;padding:0 36px;border:2px solid rgba(245,197,66,.5);z-index:5}
+.logo img{mix-blend-mode:lighten;width:100%;display:block}
+.kick{position:absolute;left:0;right:0;top:182px;text-align:center}
+.kick span{display:inline-block;background:#d71928;font-weight:800;font-size:30px;letter-spacing:.1em;text-transform:uppercase;padding:12px 24px;border-radius:8px;transform:rotate(-2deg)}
+h1{position:absolute;left:40px;right:40px;top:262px;text-align:center;font-weight:900;font-size:112px;line-height:.95;letter-spacing:-.035em}
+h1 em{font-style:normal;background:linear-gradient(180deg,#fff3c4,#f5c542 45%,#b8861c);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(245,197,66,.35))}
+.pol{position:absolute;left:70px;top:530px;width:430px;background:#fff;padding:18px 18px 70px;transform:rotate(-6deg);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.pol img{width:100%;height:330px;object-fit:cover;display:block}
+.pol p{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#111;font-weight:800;font-size:32px}
+.box{position:absolute;right:60px;top:540px;width:500px;border:3px solid #f5c542;border-radius:28px;padding:30px 34px;background:rgba(20,15,4,.85);box-shadow:0 0 60px rgba(245,197,66,.25)}
+.box .lt{font-size:28px;font-weight:800;letter-spacing:.14em;color:#f5c542;text-transform:uppercase}
+.box .nm{font-size:50px;font-weight:900;line-height:1;margin-top:8px;letter-spacing:-.02em}
+.box .pr{font-size:124px;font-weight:900;letter-spacing:-.04em;line-height:1;margin-top:14px;background:linear-gradient(180deg,#fff3c4,#f5c542 50%,#c9961e);-webkit-background-clip:text;color:transparent}
+.box ul{list-style:none;margin-top:16px}
+.box li{white-space:nowrap;font-size:29px;font-weight:700;line-height:1.35}
+.box li b{color:#f5c542}
+.badge{position:absolute;left:330px;top:965px;width:190px;height:190px;border-radius:50%;background:#d71928;border:6px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 18px 40px rgba(215,25,40,.5)}
+.badge b{font-size:44px;font-weight:900;line-height:1}
+.badge small{font-size:19px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;line-height:1.15;margin-top:6px}
+.strip{position:absolute;left:0;right:0;top:985px;text-align:center;font-size:31px;font-weight:700;color:#e9dcc0}.strip b{color:#f5c542}
+.plus{position:absolute;left:70px;right:640px;top:1000px;font-size:25px;font-weight:600;color:#e9dcc0;line-height:1.3}
+.foot{position:absolute;left:0;right:0;bottom:80px;text-align:center}
+.tel{display:inline-block;font-size:92px;font-weight:900;letter-spacing:-.02em;color:#fff;padding:8px 40px;border-radius:24px;background:#d71928;box-shadow:0 0 0 4px #f5c542,0 20px 50px rgba(215,25,40,.45)}
+.addr{font-size:27px;color:#e9dcc0;font-weight:600;margin-top:20px}
+</style></head><body>
+<div class="rays"></div><div id="fx"></div>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+<div class="kick"><span>New phone this weekend? 📦</span></div>
+<h1>Protect it.<br><em>For life.</em></h1>
+<div class="pol"><img src="../../_kit/photos/photo_06_new_iphones_in_box.jpg"><p>Shiny &amp; new ✨</p></div>
+<div class="box">
+  <div class="lt">Lifetime</div>
+  <div class="nm">Screen protector</div>
+  <div class="pr">$39.99</div>
+  <ul><li>✅ Pay <b>once</b></li><li>✅ <b>FREE</b> replacements for life</li></ul>
+</div>
+<div class="strip">🎁 Getting a repair? <b>FREE</b> screen protector with every repair</div>
+<div class="foot"><div class="tel">📞 380-271-8085</div><div class="addr">Call or walk in · 4257 E Main St, Whitehall (Columbus)</div></div>
+<script>
+const fx=document.getElementById('fx');const cols=['#f5c542','#ffe08a','#d71928','#fff','#c9a227'];
+const spots=[[40,190],[150,120],[960,170],[1010,300],[880,90],[60,420],[1020,480],[30,700],[260,140],[800,200],[540,500],[1000,1050],[30,1080],[620,1120],[980,820]];
+spots.forEach(([x,y],i)=>{const d=document.createElement('div');d.className='cf';d.style.cssText=`left:${x}px;top:${y}px;background:${cols[i%5]};transform:rotate(${(i*47)%180}deg)`;fx.appendChild(d)});
+</script>
+</body></html>
