@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* HOLIDAY look — FREE PHONE offer video, 2026-12-01 */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fffdf7}
+body{background:linear-gradient(170deg,#06281a 0%,#0b3d27 58%,#7a0f18 100%)}
+.sky{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.14),transparent 60%);animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.12)}}
+.lights{position:absolute;left:0;right:0;top:250px;height:90px;z-index:2}
+.lights svg{width:100%;height:100%}
+.bulb{animation:blink 1s steps(1) infinite}
+.bulb:nth-child(odd){animation-delay:.5s}
+@keyframes blink{50%{opacity:.35}}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:1}
+.flake{position:absolute;top:-120px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),2100px)}}
+.logo{position:absolute;left:330px;top:110px;height:116px;width:420px;overflow:hidden;background:#0a0a0b;border-radius:58px;box-shadow:0 14px 34px rgba(0,0,0,.35);z-index:5;display:flex;align-items:center;justify-content:center;padding:0 36px}
+.logo img{mix-blend-mode:lighten;width:100%;height:auto;display:block}
+.scene{position:absolute;left:80px;right:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;opacity:0;z-index:3}
+@keyframes popin{0%{opacity:0;transform:scale(.6) rotate(-6deg)}10%{opacity:1;transform:scale(1.04) rotate(1deg)}16%{transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.1)}}
+@keyframes slidein{0%{opacity:0;transform:translateX(700px)}10%{opacity:1;transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-700px)}}
+@keyframes dropin{0%{opacity:0;transform:translateY(-500px)}9%{opacity:1;transform:translateY(20px)}14%{transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(60px)}}
+@keyframes inhold{0%{opacity:0;transform:scale(.9)}12%{opacity:1;transform:none}100%{opacity:1;transform:none}}
+.s1{animation:popin 2.8s .2s both}
+.s2{animation:slidein 3s 3.1s both}
+.s3{animation:dropin 3s 6.2s both}
+.s4{animation:inhold 3.3s 9.1s both}
+.tag{display:inline-block;align-self:flex-start;background:#d71928;color:#fff;font-weight:800;font-size:38px;letter-spacing:.1em;padding:14px 26px;border-radius:10px;text-transform:uppercase;margin-bottom:40px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.big{font-size:132px;font-weight:900;line-height:.97;letter-spacing:-.035em;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.gold{color:#f5c542}
+.list{margin-top:46px;font-size:58px;font-weight:800;line-height:1.35}
+.list div{opacity:0;animation:tick .35s both}
+.list div:nth-child(1){animation-delay:.9s}.list div:nth-child(2){animation-delay:1.3s}.list div:nth-child(3){animation-delay:1.7s}
+.list .x{color:#f5c542}
+@keyframes tick{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+.h2{font-size:150px;font-weight:900;letter-spacing:-.04em;text-align:center;line-height:.95;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.free{display:inline-block;color:#fff;background:#d71928;padding:0 30px 12px;border-radius:24px;transform:rotate(-3deg);box-shadow:0 24px 60px rgba(0,0,0,.35);animation:slam .5s 3.5s both}
+@keyframes slam{0%{transform:scale(2.6) rotate(-10deg);opacity:0}60%{transform:scale(.92) rotate(-2deg);opacity:1}100%{transform:scale(1) rotate(-3deg);opacity:1}}
+.stage{position:relative;width:920px;height:640px;margin-top:50px;align-self:center}
+.stage .glowc{position:absolute;left:110px;top:60px;width:700px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,66,.55),transparent 65%);animation:breathe 1.4s ease-in-out infinite alternate}
+.stage img{position:absolute;left:30px;top:30px;width:860px;animation:rise .9s 3.6s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+@keyframes rise{from{transform:translateY(260px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.badge{position:absolute;right:-20px;top:-40px;width:240px;height:240px;border-radius:50%;background:#f5c542;color:#06281a;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(10deg);box-shadow:0 24px 60px rgba(0,0,0,.4);animation:pop .45s 4.3s both;z-index:3;border:8px solid #d71928}
+.badge b{font-size:80px;font-weight:900;line-height:1}
+.badge span{font-size:28px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+@keyframes pop{0%{opacity:0;scale:.3}70%{opacity:1;scale:1.15}100%{opacity:1;scale:1}}
+.card{background:#fffdf7;color:#06281a;border-radius:34px;padding:38px 46px;box-shadow:0 20px 50px rgba(0,0,0,.35);font-size:72px;font-weight:900;letter-spacing:-.02em;line-height:1.05;display:flex;align-items:center;gap:30px;opacity:0}
+.card .ic{font-size:86px}
+.c1{animation:pop .45s 6.7s both}
+.c2{animation:pop .45s 7.3s both}
+.plus,.eq{font-size:110px;font-weight:900;text-align:center;line-height:1.2;color:#f5c542;opacity:0}
+.plus{animation:pop .3s 7.1s both}
+.eq{animation:pop .3s 7.7s both}
+.res{background:#d71928;color:#fff;border-radius:34px;padding:34px 46px;font-size:108px;font-weight:900;text-align:center;letter-spacing:-.03em;box-shadow:0 26px 60px rgba(0,0,0,.4);opacity:0;animation:slam .5s 8s both;border:6px solid #f5c542}
+.cta{font-size:92px;font-weight:900;line-height:1;text-align:center;letter-spacing:-.03em}
+.phone{margin-top:46px;text-align:center;font-size:124px;font-weight:900;letter-spacing:-.04em;color:#fff;animation:pulsen .8s 9.8s ease-in-out infinite alternate}
+@keyframes pulsen{to{transform:scale(1.06);color:#f5c542}}
+.info{text-align:center;margin-top:40px;font-size:44px;line-height:1.5;color:#e6f2ea;font-weight:500}
+.walk{text-align:center;margin-top:36px;font-size:38px;font-weight:800;color:#f5c542;letter-spacing:.12em;text-transform:uppercase}
+.mini{width:520px;align-self:center;margin-bottom:30px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4))}
+.bar{position:absolute;left:0;bottom:0;height:12px;background:#f5c542;animation:bar 12.3s linear forwards;z-index:6}
+@keyframes bar{from{width:0}to{width:100%}}
+</style></head><body>
+<div class="sky"></div>
+<div class="fx" id="fx"></div>
+<div class="lights"><svg viewBox="0 0 1080 90" id="lights"></svg></div>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+
+<div class="scene s1">
+  <div class="tag">Columbus · Whitehall</div>
+  <div class="big">Holiday<br>shopping<br>list 🎁</div>
+  <div class="list">
+    <div>✓ Gifts for everyone</div>
+    <div>✓ Ugly sweater</div>
+    <div class="x">✗ A new phone… for you?</div>
+  </div>
+</div>
+
+<div class="scene s2">
+  <div class="h2">Get one <span class="free">FREE</span></div>
+  <div class="stage"><div class="glowc"></div><img src="../../_kit/photos/offer_phones/free_phone_cutout.png">
+    <div class="badge"><b>FREE</b><span>phone</span></div></div>
+</div>
+
+<div class="scene s3">
+  <div class="card c1"><span class="ic">📲</span>New activation</div>
+  <div class="plus">+</div>
+  <div class="card c2"><span class="ic">🗓️</span>3 months paid<br>in advance</div>
+  <div class="eq">=</div>
+  <div class="res">FREE PHONE 🎄</div>
+</div>
+
+<div class="scene s4">
+  <img class="mini" src="../../_kit/photos/offer_phones/free_phone_cutout.png">
+  <div class="cta">Call to claim<br><span class="gold">yours</span> 👇</div>
+  <div class="phone">380-271-8085</div>
+  <div class="info">or walk in · 4257 E Main St, Whitehall</div>
+  <div class="walk">Open daily 10:30 AM – 8 PM</div>
+</div>
+<div class="bar"></div>
+<script>
+const fx=document.getElementById('fx');
+for(let i=0;i<26;i++){const d=document.createElement('div');d.className='flake';
+ const x=(i*137)%1080,dur=6+(i%5),del=-((i*1.7)%dur),s=10+(i*7)%22;
+ d.style.cssText=`left:${x}px;width:${s}px;height:${s}px;--dx:${(i%2?1:-1)*(60+(i*31)%120)}px;animation-duration:${dur}s;animation-delay:${del}s;opacity:${.45+(i%4)*.12}`;fx.appendChild(d);}
+const L=document.getElementById('lights');const cols=['#d71928','#f5c542','#2ecc71','#ffffff'];
+let s='<path d="M0 20 Q270 80 540 20 Q810 80 1080 20" stroke="#0a1a12" stroke-width="4" fill="none"/>';
+for(let i=0;i<17;i++){const x=30+i*63;const t=(x%540)/540;const y=20+60*4*t*(1-t)*1;s+=`<circle class="bulb" cx="${x}" cy="${y+16}" r="13" fill="${cols[i%4]}" style="filter:drop-shadow(0 0 10px ${cols[i%4]})"/>`;}
+L.innerHTML=s;
+</script>
+</body></html>
