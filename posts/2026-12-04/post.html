@@ -1,0 +1,104 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px}
+body{background:#0a0a0b;font-family:Inter,sans-serif;color:#fff;overflow:hidden;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px}
+.glow{position:absolute;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,rgba(215,25,40,.33) 0%,rgba(215,25,40,0) 62%);right:-360px;top:40px}
+.glow2{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(61,220,132,.10) 0%,rgba(61,220,132,0) 65%);left:-300px;top:520px}
+.logo{position:absolute;left:56px;top:50px;height:124px;overflow:hidden;width:456px;background:#0a0a0b;border:2px solid rgba(255,255,255,.12);border-radius:62px;box-shadow:0 12px 30px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:0 36px}
+.logo img{mix-blend-mode:lighten;width:100%;height:auto;display:block}
+.tag{position:absolute;right:64px;top:92px;font-size:22px;font-weight:600;letter-spacing:.14em;color:#8e8e96;text-transform:uppercase}
+.head{position:absolute;left:64px;top:228px;width:600px}
+.kicker{display:inline-block;background:#d71928;color:#fff;font-weight:800;font-size:24px;letter-spacing:.12em;padding:10px 18px;border-radius:6px;text-transform:uppercase}
+h1{font-size:92px;line-height:.95;font-weight:900;letter-spacing:-.035em;margin-top:26px}
+h1 span{color:#ff3b4a}
+.sub{font-size:31px;line-height:1.3;color:#c4c4cc;margin-top:24px;font-weight:500;width:560px}
+.sub b{color:#fff}
+.brands{position:absolute;left:64px;top:770px;display:flex;gap:14px}
+.chip{border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:40px;padding:12px 24px;font-size:26px;font-weight:800}
+.chip.r{background:#d71928;border-color:#d71928}
+/* android phone */
+.phone{position:absolute;right:96px;top:236px;width:320px;height:640px;border-radius:44px;background:#1b1b1f;border:3px solid #3a3a40;box-shadow:0 40px 80px rgba(0,0,0,.65),inset 0 0 0 9px #111;transform:rotate(6deg)}
+.screen{position:absolute;inset:15px;border-radius:32px;overflow:hidden;background:linear-gradient(165deg,#1f3a5a 0%,#162238 45%,#0d0f18 100%)}
+.cam{position:absolute;top:20px;left:50%;margin-left:-11px;width:22px;height:22px;border-radius:50%;background:#000;box-shadow:0 0 0 3px #222;z-index:3}
+.time{position:absolute;top:70px;left:0;right:0;text-align:center;font-size:76px;font-weight:300;color:rgba(255,255,255,.85);letter-spacing:-.02em}
+.date{position:absolute;top:166px;left:0;right:0;text-align:center;font-size:20px;color:rgba(255,255,255,.6);font-weight:500}
+.crack{position:absolute;inset:0;z-index:2}
+.robot{position:absolute;bottom:56px;left:50%;margin-left:-44px;font-size:76px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.side{position:absolute;right:-8px;top:150px;width:6px;height:90px;background:#3a3a40;border-radius:3px}
+.side2{position:absolute;right:-8px;top:260px;width:6px;height:56px;background:#3a3a40;border-radius:3px}
+/* stickers */
+.sticker{position:absolute;right:300px;top:228px;background:#fff;color:#0a0a0b;padding:14px 22px;border-radius:14px;font-weight:900;font-size:27px;transform:rotate(-9deg);box-shadow:0 14px 30px rgba(0,0,0,.4);z-index:5}
+.badge{position:absolute;right:50px;top:712px;width:200px;height:200px;border-radius:50%;background:#d71928;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 20px 50px rgba(215,25,40,.45);border:6px solid #0a0a0b;transform:rotate(-10deg);z-index:6}
+.badge b{font-size:44px;font-weight:900;line-height:1}
+.badge span{font-size:17px;font-weight:800;line-height:1.15;margin-top:6px;letter-spacing:.02em}
+/* cards */
+.cards{position:absolute;left:64px;right:64px;top:880px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.card{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);border-radius:22px;padding:22px 20px}
+.card .ic{width:60px;height:60px;border-radius:16px;background:#d71928;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:12px}
+.card p{font-size:29px;font-weight:800;line-height:1.08}
+.card p small{display:block;font-size:20px;font-weight:600;color:#9a9aa2;margin-top:6px;line-height:1.25}
+.review{position:absolute;left:64px;right:64px;top:1076px;display:flex;align-items:center;gap:18px;font-size:23px;color:#c4c4cc;font-weight:500}
+.review .st{color:#ffc53d;font-size:24px;letter-spacing:2px;white-space:nowrap}
+.review i{color:#fff;font-style:italic;font-weight:600}
+.foot{position:absolute;left:64px;right:64px;bottom:50px;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid rgba(255,255,255,.14);padding-top:24px}
+.foot .tel{font-size:58px;font-weight:900;letter-spacing:-.01em}
+.foot .addr{font-size:23px;color:#9a9aa2;margin-top:6px;font-weight:500}
+.foot .walk{text-align:right;font-size:23px;font-weight:700;color:#ff3b4a;letter-spacing:.08em;text-transform:uppercase;line-height:1.5}
+</style></head>
+<body>
+<div class="grid"></div><div class="glow"></div><div class="glow2"></div>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+<div class="tag">Whitehall · Columbus</div>
+
+<div class="head">
+  <div class="kicker">Team Android 🤖</div>
+  <h1>Cracked<br><span>Galaxy?</span><br>We fix that.</h1>
+  <p class="sub">Not just iPhones. <b>Android repair</b> right here on E Main St in Columbus.</p>
+</div>
+
+<div class="brands"><div class="chip r">Samsung</div><div class="chip">Motorola</div><div class="chip">&amp; more</div></div>
+
+<div class="sticker">Not just iPhones 😉</div>
+<div class="phone">
+  <div class="side"></div><div class="side2"></div>
+  <div class="screen">
+    <div class="cam"></div>
+    <div class="time">10:30</div>
+    <div class="date">Swing by the shop 👋</div>
+    <div class="robot">🤖</div>
+    <svg class="crack" viewBox="0 0 290 610" preserveAspectRatio="none">
+      <g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.4" stroke-linecap="round">
+        <path d="M188 300 L150 240 L160 190 L120 120 L130 60 L100 0"/>
+        <path d="M188 300 L240 260 L290 270"/>
+        <path d="M188 300 L230 360 L222 430 L270 520 L262 610"/>
+        <path d="M188 300 L130 340 L80 330 L20 380 L0 372"/>
+        <path d="M188 300 L170 380 L120 450 L130 520 L90 610"/>
+        <path d="M150 240 L95 250 L40 210"/>
+        <path d="M230 360 L280 380"/>
+        <path d="M120 450 L60 470"/>
+      </g>
+      <g fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2">
+        <path d="M160 190 L200 160 L240 170"/><path d="M80 330 L70 280 L30 260"/><path d="M222 430 L180 470"/>
+        <circle cx="188" cy="300" r="14"/><circle cx="188" cy="300" r="28"/>
+      </g>
+    </svg>
+  </div>
+</div>
+<div class="badge"><b>FREE</b><span>screen protector<br>with every repair</span></div>
+
+<div class="cards">
+  <div class="card"><div class="ic">📱</div><p>Cracked screen<small>Galaxy, Moto & more</small></p></div>
+  <div class="card"><div class="ic">🔋</div><p>Dying battery<small>Won't last the day?</small></p></div>
+  <div class="card"><div class="ic">🔌</div><p>Charging port<small>Loose or slow to charge?</small></p></div>
+</div>
+
+<div class="review"><span class="st">★★★★★</span><span><i>"I fixed my Galaxy A15 screen here"</i> — Daniel E., Google review</span></div>
+
+<div class="foot">
+  <div><div class="tel">380-271-8085</div><div class="addr">4257 E Main St, Columbus (Whitehall) · Not sure what's wrong? Call us</div></div>
+  <div class="walk">Call, text<br>or walk in</div>
+</div>
+</body></html>
