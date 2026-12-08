@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px}
+body{background:#f7f5f2;font-family:Inter,sans-serif;color:#141416;overflow:hidden;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.045) 1px,transparent 1px);background-size:60px 60px}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(215,25,40,.14) 0%,rgba(215,25,40,0) 65%);right:-300px;top:80px}
+.logo{position:absolute;left:56px;top:50px;height:124px;overflow:hidden;width:456px;background:#0a0a0b;border-radius:62px;box-shadow:0 12px 30px rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center;padding:0 36px}
+.logo img{mix-blend-mode:lighten;width:100%;height:auto;display:block}
+.tag{position:absolute;right:64px;top:92px;font-size:22px;font-weight:600;letter-spacing:.14em;color:#6e6e76;text-transform:uppercase}
+.head{position:absolute;left:64px;top:222px;width:600px}
+.kicker{display:inline-block;background:#d71928;color:#fff;font-weight:800;font-size:24px;letter-spacing:.12em;padding:10px 18px;border-radius:6px;text-transform:uppercase}
+h1{font-size:80px;line-height:.98;font-weight:900;letter-spacing:-.03em;margin-top:26px}
+h1 span{color:#d71928}
+.sub{font-size:29px;line-height:1.3;color:#4a4a52;margin-top:22px;font-weight:500;width:500px}
+.sub b{color:#141416}
+.pol{position:absolute;background:#fff;padding:12px 12px 50px;box-shadow:0 24px 50px rgba(0,0,0,.22)}
+.pol img{width:100%;display:block;object-fit:cover}
+.pol span{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#111;font-size:22px;font-weight:800}
+.p1{right:60px;top:236px;width:360px;transform:rotate(4deg)}
+.p1 img{height:440px;object-position:50% 40%}
+.pin{position:absolute;right:210px;top:222px;width:34px;height:34px;border-radius:50%;background:#d71928;box-shadow:0 4px 10px rgba(0,0,0,.3);z-index:3}
+.gift{position:absolute;right:318px;top:590px;background:#141416;color:#fff;padding:16px 26px 16px 44px;border-radius:12px 40px 40px 12px;transform:rotate(-7deg);box-shadow:0 14px 30px rgba(0,0,0,.25);font-weight:900;font-size:27px;line-height:1.1;z-index:4}
+.gift:before{content:"";position:absolute;left:14px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#f7f5f2}
+.gift b{color:#ff4d5a}
+.chip{position:absolute;left:64px;top:722px;display:flex;align-items:center;gap:14px;background:#fff;border:2px solid rgba(0,0,0,.07);border-radius:60px;padding:14px 26px;box-shadow:0 8px 24px rgba(0,0,0,.06);font-size:27px;font-weight:800}
+.chip i{font-style:normal;color:#d71928}
+.cards{position:absolute;left:64px;right:64px;top:826px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.card{background:#fff;border:2px solid rgba(0,0,0,.07);border-radius:22px;padding:24px 20px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+.card .ic{width:62px;height:62px;border-radius:16px;background:#d71928;display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:14px}
+.card .n{font-size:20px;font-weight:900;color:#d71928;letter-spacing:.1em}
+.card p{font-size:28px;font-weight:800;line-height:1.1;margin-top:4px}
+.card p small{display:block;font-size:20px;font-weight:600;color:#5c5c64;margin-top:8px;line-height:1.25}
+.card.dark{background:#141416;color:#fff}
+.card.dark p small{color:#c9c9cf}
+.strip{position:absolute;left:64px;right:64px;top:1088px;display:block;text-align:center;white-space:nowrap;background:#fff;border:2px dashed rgba(215,25,40,.45);border-radius:18px;padding:15px 12px;font-size:22px;font-weight:700;color:#3a3a40}
+.strip b{color:#d71928;font-weight:900}
+.foot{position:absolute;left:64px;right:64px;bottom:52px;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid rgba(0,0,0,.1);padding-top:24px}
+.foot .tel{font-size:54px;font-weight:900;letter-spacing:-.01em}
+.foot .addr{font-size:23px;color:#5c5c64;margin-top:6px;font-weight:500}
+.foot .walk{text-align:right;font-size:23px;font-weight:700;color:#d71928;letter-spacing:.08em;text-transform:uppercase;line-height:1.5}
+</style></head>
+<body>
+<div class="grid"></div><div class="glow"></div>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+<div class="tag">Whitehall · Columbus</div>
+
+<div class="head">
+  <div class="kicker">Holiday gift idea 🎁</div>
+  <h1>Top of their<br>wish list?<br>A <span>new phone.</span></h1>
+  <p class="sub"><b>iPhones & Androids</b>, new & used, right here on E Main St.</p>
+</div>
+
+<div class="pin"></div>
+<div class="pol p1"><img src="../../_kit/photos/photo_06_new_iphones_in_box.jpg"><span>Fresh in the box 📦</span></div>
+<div class="gift">Wrap it up. <b>🎄</b></div>
+
+<div class="chip">📞 <span>Call to check <i>today's stock</i></span></div>
+
+<div class="cards">
+  <div class="card"><div class="ic">📱</div><div class="n">01</div><p>New & used<small>iPhones, Samsung, Motorola & more</small></p></div>
+  <div class="card"><div class="ic">🗓️</div><div class="n">02</div><p>Pay over time<small>Lease-to-own options with Acima</small></p></div>
+  <div class="card dark"><div class="ic">🎁</div><div class="n">03</div><p>Or get one FREE<small>New activation + 3 months paid in advance</small></p></div>
+</div>
+
+<div class="strip">🛡️ Protect the gift: <b>LIFETIME screen protector $39.99</b> · pay once, replaced free for life</div>
+
+<div class="foot">
+  <div><div class="tel">380-271-8085</div><div class="addr">4257 E Main St, Columbus (Whitehall) · Open daily 10:30–8</div></div>
+  <div class="walk">Call, text<br>or walk in</div>
+</div>
+</body></html>
