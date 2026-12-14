@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px}
+body{background:#0a0a0b;font-family:Inter,sans-serif;color:#fff;overflow:hidden;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px}
+.glow{position:absolute;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,rgba(215,25,40,.32) 0%,rgba(215,25,40,0) 62%);right:-380px;top:0}
+.glow2{position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(255,197,61,.10) 0%,rgba(255,197,61,0) 65%);left:-320px;top:640px}
+.logo{position:absolute;left:56px;top:50px;height:124px;overflow:hidden;width:456px;background:#0a0a0b;border:2px solid rgba(255,255,255,.12);border-radius:62px;box-shadow:0 12px 30px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:0 36px}
+.logo img{mix-blend-mode:lighten;width:100%;height:auto;display:block}
+.tag{position:absolute;right:64px;top:92px;font-size:22px;font-weight:600;letter-spacing:.14em;color:#8e8e96;text-transform:uppercase}
+.head{position:absolute;left:64px;top:226px;width:620px}
+.kicker{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0a0a0b;font-weight:800;font-size:24px;letter-spacing:.08em;padding:10px 18px;border-radius:6px;text-transform:uppercase}
+.kicker .s{color:#f4b400;letter-spacing:1px}
+h1{font-size:94px;line-height:.95;font-weight:900;letter-spacing:-.035em;margin-top:26px}
+h1 span{color:#ff3b4a}
+.sub{font-size:31px;line-height:1.3;color:#c4c4cc;margin-top:24px;font-weight:500;width:560px}
+.sub b{color:#fff}
+/* glitching phone */
+.phone{position:absolute;right:92px;top:230px;width:300px;height:600px;border-radius:46px;background:#1b1b1f;border:3px solid #3a3a40;box-shadow:0 40px 80px rgba(0,0,0,.65),inset 0 0 0 9px #111;transform:rotate(7deg)}
+.screen{position:absolute;inset:14px;border-radius:34px;overflow:hidden;background:#0b0d14}
+.island{position:absolute;top:16px;left:50%;margin-left:-46px;width:92px;height:26px;border-radius:14px;background:#000;z-index:4}
+.bar{position:absolute;left:0;right:0}
+.crack{position:absolute;inset:0;z-index:3}
+.err{position:absolute;left:0;right:0;top:250px;text-align:center;font-family:monospace;font-size:30px;font-weight:700;color:#fff;text-shadow:-4px 0 #ff2bd6,4px 0 #00e5ff;z-index:2;letter-spacing:.05em}
+.sticker{position:absolute;right:282px;top:206px;background:#d71928;color:#fff;padding:14px 22px;border-radius:14px;font-weight:900;font-size:27px;transform:rotate(-9deg);box-shadow:0 14px 30px rgba(0,0,0,.45);z-index:5}
+/* review card */
+.free{position:absolute;left:64px;top:756px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.18);border-radius:40px;padding:12px 24px;font-size:26px;font-weight:800}
+.rev{position:absolute;left:64px;right:64px;top:872px;background:#fff;color:#111;border-radius:28px;padding:30px 40px 26px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.rev .q{position:absolute;right:34px;top:-34px;width:84px;height:84px;border-radius:50%;background:#d71928;color:#fff;font-size:86px;font-weight:900;line-height:118px;text-align:center;font-family:Georgia,serif}
+.rev .top{display:flex;align-items:center;gap:16px}
+.rev .st{color:#f4b400;font-size:36px;letter-spacing:3px}
+.rev .g{font-size:20px;font-weight:700;color:#6b6b73;letter-spacing:.06em;text-transform:uppercase}
+.rev p{font-size:36px;line-height:1.22;font-weight:700;margin-top:14px;letter-spacing:-.01em}
+.rev p mark{background:linear-gradient(transparent 58%,rgba(215,25,40,.28) 58%);color:#111}
+.rev .who{margin-top:16px;font-size:23px;color:#55555d;font-weight:600}
+.rev .who b{color:#111}
+.foot{position:absolute;left:64px;right:64px;bottom:46px;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid rgba(255,255,255,.14);padding-top:22px}
+.foot .tel{font-size:58px;font-weight:900;letter-spacing:-.01em}
+.foot .addr{font-size:23px;color:#9a9aa2;margin-top:6px;font-weight:500}
+.foot .walk{text-align:right;font-size:23px;font-weight:700;color:#ff3b4a;letter-spacing:.08em;text-transform:uppercase;line-height:1.5}
+</style></head>
+<body>
+<div class="grid"></div><div class="glow"></div><div class="glow2"></div>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+<div class="tag">Whitehall · Columbus</div>
+
+<div class="head">
+  <div class="kicker"><span class="s">★★★★★</span> Real Google review</div>
+  <h1>Dropped it.<br>Now it's<br><span>glitching?</span></h1>
+  <p class="sub">Flashing, flickering or cracked? <b>iPhone screen repair</b> in Whitehall, Columbus.</p>
+</div>
+
+<div class="sticker">Same day 🙌</div>
+<div class="phone">
+  <div class="screen">
+    <div class="island"></div>
+    <div class="bar" style="top:0;height:70px;background:#1c2a4a"></div>
+    <div class="bar" style="top:70px;height:18px;background:#00e5ff;opacity:.85"></div>
+    <div class="bar" style="top:88px;height:60px;background:linear-gradient(90deg,#ff2bd6,#7a1cff)"></div>
+    <div class="bar" style="top:148px;height:10px;background:#fff;opacity:.9"></div>
+    <div class="bar" style="top:158px;height:80px;background:#13203a"></div>
+    <div class="bar" style="top:238px;height:6px;background:#39ff88"></div>
+    <div class="bar" style="top:300px;height:36px;background:repeating-linear-gradient(90deg,#ff3b4a 0 14px,#111 14px 22px)"></div>
+    <div class="bar" style="top:336px;height:90px;background:#0e1424"></div>
+    <div class="bar" style="top:426px;height:22px;background:#00e5ff;opacity:.6"></div>
+    <div class="bar" style="top:448px;height:60px;background:linear-gradient(90deg,#222,#ff2bd6 60%,#222)"></div>
+    <div class="bar" style="top:508px;height:70px;background:#0b0d14"></div>
+    <div class="err">ERR0R_</div>
+    <svg class="crack" viewBox="0 0 272 572" preserveAspectRatio="none">
+      <g fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.4" stroke-linecap="round">
+        <path d="M70 470 L110 400 L100 340 L150 270 L140 190 L180 120 L170 40"/>
+        <path d="M70 470 L20 430 L0 440"/>
+        <path d="M70 470 L120 520 L110 572"/>
+        <path d="M70 470 L0 520"/>
+        <path d="M110 400 L180 410 L240 380 L272 392"/>
+        <path d="M150 270 L210 250 L272 268"/>
+        <path d="M100 340 L40 320 L0 336"/>
+      </g>
+      <g fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2">
+        <circle cx="70" cy="470" r="14"/><circle cx="70" cy="470" r="30"/>
+        <path d="M140 190 L90 170"/><path d="M180 410 L200 470"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<div class="free">🎁 FREE screen protector with every repair</div>
+<div class="rev">
+  <div class="q">“</div>
+  <div class="top"><span class="st">★★★★★</span><span class="g">Google review · iPhone 16 Pro Max</span></div>
+  <p>"My phone had fallen and the screen was flashing and glitching crazy and VIP fixed it <mark>within 20 mins same day.</mark>"</p>
+  <div class="who"><b>— Amani B.</b> · "5 stars nothing less" 🙌</div>
+</div>
+
+<div class="foot">
+  <div><div class="tel">380-271-8085</div><div class="addr">4257 E Main St, Columbus (Whitehall) · Open daily 10:30–8</div></div>
+  <div class="walk">Call, text<br>or walk in</div>
+</div>
+</body></html>
