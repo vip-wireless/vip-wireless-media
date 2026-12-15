@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* HOLIDAY look — real repair / advent calendar, 2026-12-15 */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fffdf7}
+body{background:linear-gradient(170deg,#06281a 0%,#0b3d27 58%,#7a0f18 100%)}
+.sky{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.14),transparent 60%);animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.12)}}
+.lights{position:absolute;left:0;right:0;top:250px;height:90px;z-index:2}
+.lights svg{width:100%;height:100%}
+.bulb{animation:blink 1s steps(1) infinite}
+.bulb:nth-child(odd){animation-delay:.5s}
+@keyframes blink{50%{opacity:.35}}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:1}
+.flake{position:absolute;top:-120px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),2100px)}}
+.logo{position:absolute;left:330px;top:110px;height:116px;width:420px;overflow:hidden;background:#0a0a0b;border-radius:58px;box-shadow:0 14px 34px rgba(0,0,0,.35);z-index:5;display:flex;align-items:center;justify-content:center;padding:0 36px}
+.logo img{mix-blend-mode:lighten;width:100%;height:auto;display:block}
+.scene{position:absolute;left:80px;right:80px;top:300px;bottom:330px;display:flex;flex-direction:column;justify-content:center;opacity:0;z-index:3}
+@keyframes popin{0%{opacity:0;transform:scale(.6) rotate(-6deg)}10%{opacity:1;transform:scale(1.04) rotate(1deg)}16%{transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.1)}}
+@keyframes slidein{0%{opacity:0;transform:translateX(700px)}10%{opacity:1;transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-700px)}}
+@keyframes dropin{0%{opacity:0;transform:translateY(-500px)}9%{opacity:1;transform:translateY(20px)}14%{transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(60px)}}
+@keyframes inhold{0%{opacity:0;transform:scale(.9)}12%{opacity:1;transform:none}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;scale:.3}70%{opacity:1;scale:1.15}100%{opacity:1;scale:1}}
+.s1{animation:popin 3.2s .05s both}
+.s2{animation:slidein 3s 3.25s both}
+.s3{animation:dropin 3.1s 6.25s both}
+.s4{animation:inhold 3.1s 9.35s both}
+.tag{display:inline-block;align-self:center;background:#d71928;color:#fff;font-weight:800;font-size:36px;letter-spacing:.1em;padding:12px 24px;border-radius:10px;text-transform:uppercase;margin-bottom:26px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.big{font-size:104px;font-weight:900;line-height:.98;letter-spacing:-.035em;text-align:center;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.gold{color:#f5c542}
+/* advent calendar */
+.cal{align-self:center;margin-top:44px;display:grid;grid-template-columns:repeat(3,200px);gap:22px;perspective:1200px}
+.cell{position:relative;width:200px;height:200px;border-radius:22px;background:#0a0a0b;box-shadow:inset 0 0 0 4px #f5c542,0 14px 30px rgba(0,0,0,.4);overflow:hidden}
+.door{position:absolute;inset:0;border-radius:22px;background:#d71928;display:flex;align-items:center;justify-content:center;font-size:84px;font-weight:900;color:#fff;box-shadow:inset 0 0 0 4px #f5c542;transform-origin:left center}
+.cell.g .door{background:#0f5a37}
+.cell.w .door{background:#fffdf7;color:#0b3d27}
+.door::after{content:"";position:absolute;right:20px;top:50%;width:14px;height:14px;border-radius:50%;background:#f5c542}
+.hot .door{animation:open .7s 1.2s both}
+@keyframes open{to{transform:rotateY(-105deg)}}
+.inside{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:110px;animation:shake .5s 1.75s both}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-12px,6px) rotate(-6deg)}40%{transform:translate(10px,-4px) rotate(4deg)}60%{transform:translate(-6px,3px)}80%{transform:translate(4px,0)}}
+.crk{position:absolute;inset:0}
+.crk path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:draw .3s 1.75s forwards;filter:drop-shadow(0 0 3px #fff)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.reveal{margin-top:40px;text-align:center;font-size:78px;font-weight:900;letter-spacing:-.03em;opacity:0;animation:pop .45s 1.95s both}
+.reveal span{display:inline-block;margin-top:14px;background:#f5c542;color:#06281a;padding:4px 24px;border-radius:14px}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:9;animation:flash .3s 1.75s both}
+@keyframes flash{0%{opacity:0}30%{opacity:.6}100%{opacity:0}}
+/* scene 2 */
+.h2{font-size:96px;font-weight:900;letter-spacing:-.04em;text-align:center;line-height:1;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.pol{position:relative;align-self:center;margin-top:40px;background:#fffdf7;padding:22px 22px 86px;border-radius:10px;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:rotate(2deg)}
+.pol .ph2{width:620px;height:800px;background:url(../../_kit/photos/photo_03_before_after_cracked_iphone.jpg) no-repeat;background-size:118%;animation:pan 3s 3.25s ease-in-out both}
+@keyframes pan{from{background-position:0% 40%}to{background-position:100% 30%}}
+.pol .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#06281a;font-size:42px;font-weight:900}
+.stk{position:absolute;font-size:40px;font-weight:900;padding:12px 22px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0}
+.stk.b{left:-56px;top:520px;background:#0a0a0b;color:#fff;transform:rotate(-8deg);animation:pop .4s 3.8s both}
+.stk.a{right:-56px;top:90px;background:#d71928;color:#fff;transform:rotate(7deg);animation:pop .4s 4.6s both}
+/* scene 3 */
+.timer{align-self:center;font-size:200px;font-weight:900;letter-spacing:-.04em;color:#f5c542;line-height:1;text-shadow:0 10px 40px rgba(0,0,0,.4)}
+.timer small{font-size:86px;vertical-align:top}
+.sub{text-align:center;font-size:56px;font-weight:900;margin-top:8px;letter-spacing:-.02em}
+.card{background:#d71928;color:#fff;border:5px solid #f5c542;border-radius:30px;padding:26px 36px;box-shadow:0 20px 50px rgba(0,0,0,.35);font-size:50px;font-weight:900;letter-spacing:-.02em;line-height:1.1;display:flex;align-items:center;gap:24px;margin-top:30px;opacity:0;animation:pop .4s 7.0s both}
+.card .ic{font-size:62px}
+.rev{margin-top:28px;background:#fffdf7;color:#06281a;border-radius:24px;padding:26px 32px;font-size:46px;font-weight:800;line-height:1.2;opacity:0;animation:pop .4s 7.5s both;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.rev .st{color:#e0a800;font-size:40px;letter-spacing:.08em}
+.rev .nm{font-size:30px;font-weight:600;color:#3c5a4a;margin-top:8px}
+.fine{margin-top:24px;font-size:29px;line-height:1.35;color:#e6f2ea;font-weight:500;text-align:center}
+/* scene 4 */
+.cta{font-size:92px;font-weight:900;line-height:1;text-align:center;letter-spacing:-.03em}
+.phone{margin-top:44px;text-align:center;font-size:124px;font-weight:900;letter-spacing:-.04em;color:#fff;animation:pulsen .8s 10s ease-in-out infinite alternate}
+@keyframes pulsen{to{transform:scale(1.06);color:#f5c542}}
+.info{text-align:center;margin-top:36px;font-size:44px;line-height:1.5;color:#e6f2ea;font-weight:500}
+.walk{text-align:center;margin-top:24px;font-size:36px;font-weight:800;color:#f5c542;letter-spacing:.12em;text-transform:uppercase}
+.gift{align-self:center;white-space:nowrap;margin-top:40px;background:#fffdf7;color:#06281a;font-size:38px;font-weight:900;padding:18px 34px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.gift b{color:#d71928}
+.bar{position:absolute;left:0;bottom:0;height:12px;background:#f5c542;animation:bar 12.4s linear forwards;z-index:6}
+@keyframes bar{from{width:0}to{width:100%}}
+</style></head><body>
+<div class="sky"></div>
+<div class="fx" id="fx"></div>
+<div class="lights"><svg viewBox="0 0 1080 90" id="lights"></svg></div>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+<div class="flash"></div>
+
+<div class="scene s1">
+  <div class="tag">Advent calendar · Day 15</div>
+  <div class="big">10 days till<br><span class="gold">Christmas</span> 🎄</div>
+  <div class="cal">
+    <div class="cell"><div class="door">13</div></div>
+    <div class="cell g"><div class="door">14</div></div>
+    <div class="cell hot"><div class="inside">📱</div><svg class="crk" viewBox="0 0 200 200"><path d="M110 95 L80 40 L70 0"/><path d="M110 95 L170 70 L200 80"/><path d="M110 95 L130 160 L115 200"/><path d="M110 95 L40 120 L0 110"/></svg><div class="door">15</div></div>
+    <div class="cell w"><div class="door">16</div></div>
+    <div class="cell"><div class="door">17</div></div>
+    <div class="cell g"><div class="door">18</div></div>
+  </div>
+  <div class="reveal">Today's surprise:<br><span>a cracked screen 😬</span></div>
+</div>
+
+<div class="scene s2">
+  <div class="h2">Real repair.<br><span class="gold">Same day.</span></div>
+  <div class="pol"><div class="ph2"></div><div class="cap">At our shop in Whitehall</div>
+    <div class="stk b">OLD CRACKED SCREEN 💥</div><div class="stk a">FIXED ✨</div></div>
+</div>
+
+<div class="scene s3">
+  <div class="timer">~15<small>min*</small></div>
+  <div class="sub">Most iPhone screens &amp; batteries</div>
+  <div class="card"><span class="ic">🎁</span>FREE screen protector with every repair</div>
+  <div class="rev"><div class="st">★★★★★</div>“They fixed my phone in 10 mins. Super fast”<div class="nm">— Kayla K., Google review</div></div>
+  <div class="fine">*Most iPhone screens &amp; batteries. Back glass and other repairs may take longer and depend on parts availability.</div>
+</div>
+
+<div class="scene s4">
+  <div class="cta">Fix it before<br><span class="gold">Santa</span> sees it 🎅</div>
+  <div class="phone">380-271-8085</div>
+  <div class="info">Call or walk in · 4257 E Main St, Whitehall</div>
+  <div class="walk">Open daily 10:30 AM – 8 PM</div>
+  <div class="gift">🎁 <b>FREE</b> screen protector with every repair</div>
+</div>
+<div class="bar"></div>
+<script>
+const fx=document.getElementById('fx');
+for(let i=0;i<26;i++){const d=document.createElement('div');d.className='flake';
+ const x=(i*137)%1080,dur=6+(i%5),del=-((i*1.7)%dur),s=10+(i*7)%22;
+ d.style.cssText=`left:${x}px;width:${s}px;height:${s}px;--dx:${(i%2?1:-1)*(60+(i*31)%120)}px;animation-duration:${dur}s;animation-delay:${del}s;opacity:${.45+(i%4)*.12}`;fx.appendChild(d);}
+const L=document.getElementById('lights');const cols=['#d71928','#f5c542','#2ecc71','#ffffff'];
+let s='<path d="M0 20 Q270 80 540 20 Q810 80 1080 20" stroke="#0a1a12" stroke-width="4" fill="none"/>';
+for(let i=0;i<17;i++){const x=30+i*63;const t=(x%540)/540;const y=20+60*4*t*(1-t);s+=`<circle class="bulb" cx="${x}" cy="${y+16}" r="13" fill="${cols[i%4]}" style="filter:drop-shadow(0 0 10px ${cols[i%4]})"/>`;}
+L.innerHTML=s;
+</script>
+</body></html>
