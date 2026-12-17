@@ -1,0 +1,135 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* HOLIDAY look — phone-care tip: charging port lint, 2026-12-17 */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fffdf7}
+body{background:linear-gradient(170deg,#06281a 0%,#0b3d27 58%,#7a0f18 100%)}
+.sky{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.14),transparent 60%);animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.12)}}
+.lights{position:absolute;left:0;right:0;top:250px;height:90px;z-index:2}
+.lights svg{width:100%;height:100%}
+.bulb{animation:blink 1s steps(1) infinite}
+.bulb:nth-child(odd){animation-delay:.5s}
+@keyframes blink{50%{opacity:.35}}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:1}
+.flake{position:absolute;top:-120px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),2100px)}}
+.logo{position:absolute;left:330px;top:110px;height:116px;width:420px;overflow:hidden;background:#0a0a0b;border-radius:58px;box-shadow:0 14px 34px rgba(0,0,0,.35);z-index:5;display:flex;align-items:center;justify-content:center;padding:0 36px}
+.logo img{mix-blend-mode:lighten;width:100%;height:auto;display:block}
+.scene{position:absolute;left:80px;right:80px;top:300px;bottom:330px;display:flex;flex-direction:column;justify-content:center;opacity:0;z-index:3}
+@keyframes popin{0%{opacity:0;transform:scale(.6) rotate(-6deg)}10%{opacity:1;transform:scale(1.04) rotate(1deg)}16%{transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.1)}}
+@keyframes slidein{0%{opacity:0;transform:translateX(700px)}10%{opacity:1;transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-700px)}}
+@keyframes dropin{0%{opacity:0;transform:translateY(-500px)}9%{opacity:1;transform:translateY(20px)}14%{transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(60px)}}
+@keyframes inhold{0%{opacity:0;transform:scale(.9)}12%{opacity:1;transform:none}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;scale:.3}70%{opacity:1;scale:1.15}100%{opacity:1;scale:1}}
+.s1{animation:popin 3.2s .05s both}
+.s2{animation:slidein 3s 3.25s both}
+.s3{animation:dropin 3.1s 6.25s both}
+.s4{animation:inhold 3.1s 9.35s both}
+.tag{display:inline-block;align-self:center;background:#d71928;color:#fff;font-weight:800;font-size:36px;letter-spacing:.1em;padding:12px 24px;border-radius:10px;text-transform:uppercase;margin-bottom:26px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.big{font-size:104px;font-weight:900;line-height:.98;letter-spacing:-.035em;text-align:center;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.gold{color:#f5c542}
+
+/* phone graphic */
+.ph{position:relative;align-self:center;margin-top:46px;width:300px;height:520px;border-radius:52px;background:#0a0a0b;box-shadow:inset 0 0 0 10px #2a2a2e,0 30px 60px rgba(0,0,0,.45)}
+.ph .scr{position:absolute;inset:22px;border-radius:40px;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.batt{position:relative;width:170px;height:84px;border:7px solid #fff;border-radius:16px}
+.batt::after{content:"";position:absolute;right:-22px;top:22px;width:12px;height:26px;background:#fff;border-radius:0 6px 6px 0}
+.batt i{position:absolute;left:6px;top:6px;bottom:6px;width:12px;background:#ff3b30;border-radius:5px;animation:lowb .5s steps(1) infinite}
+@keyframes lowb{50%{opacity:.2}}
+.pct{font-size:64px;font-weight:900;color:#ff3b30}
+.cable{position:absolute;left:50%;top:535px;margin-left:-26px;width:52px;height:120px;animation:wig .35s .4s ease-in-out 6 alternate both}
+.cable .tip{width:52px;height:70px;background:#e8e8e8;border-radius:10px 10px 6px 6px}
+.cable .cord{margin:0 auto;width:20px;height:60px;background:#e8e8e8}
+@keyframes wig{0%{transform:translateY(14px) rotate(-5deg)}100%{transform:translateY(0) rotate(5deg)}}
+.nope{position:absolute;right:-170px;top:360px;background:#d71928;color:#fff;font-size:40px;font-weight:900;padding:12px 22px;border-radius:14px;transform:rotate(8deg);opacity:0;animation:pop .4s 1.3s both;box-shadow:0 12px 30px rgba(0,0,0,.35);white-space:nowrap}
+.reveal{margin-top:150px;text-align:center;font-size:64px;font-weight:900;letter-spacing:-.03em;opacity:0;animation:pop .45s 2.0s both}
+.reveal span{display:inline-block;margin-top:12px;background:#f5c542;color:#06281a;padding:4px 24px;border-radius:14px}
+/* scene 2: port close-up */
+.h2{font-size:92px;font-weight:900;letter-spacing:-.04em;text-align:center;line-height:1;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.port{position:relative;align-self:center;margin-top:60px;width:800px;height:420px;border-radius:60px;background:#1b1b1e;box-shadow:inset 0 0 0 14px #3a3a40,0 30px 70px rgba(0,0,0,.5);overflow:hidden}
+.slot{position:absolute;left:110px;right:110px;top:140px;height:140px;border-radius:70px;background:#000;box-shadow:inset 0 0 0 8px #55555c}
+.pins{position:absolute;left:190px;right:190px;top:200px;height:20px;background:repeating-linear-gradient(90deg,#c9a227 0 26px,transparent 26px 40px)}
+.lint{position:absolute;left:170px;top:155px;width:460px;height:110px;opacity:0;animation:lintin .5s 3.9s both}
+.lint b{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 35%,#b8b0a6,#7d7468);filter:blur(3px);opacity:.9}
+@keyframes lintin{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.beam{position:absolute;inset:0;background:radial-gradient(circle at var(--x,0%) 50%,rgba(255,240,180,.55),transparent 32%);animation:sweep 1.6s 3.4s ease-in-out both}
+@keyframes sweep{from{--x:0%}to{--x:60%}}
+@property --x{syntax:'<percentage>';inherits:false;initial-value:0%}
+.stk{position:absolute;font-size:40px;font-weight:900;padding:12px 22px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;white-space:nowrap}
+.stk.a{right:10px;top:770px;background:#d71928;color:#fff;transform:rotate(6deg);animation:pop .4s 4.5s both}
+.stk.b{left:10px;top:835px;background:#fffdf7;color:#06281a;transform:rotate(-6deg);animation:pop .4s 3.7s both}
+.sub2{text-align:center;font-size:50px;font-weight:800;margin-top:140px;color:#e6f2ea;opacity:0;animation:pop .4s 5.0s both}
+/* scene 3: steps */
+.kick{align-self:center;font-size:44px;font-weight:800;color:#f5c542;letter-spacing:.04em;text-align:center}
+.h3{font-size:80px;font-weight:900;letter-spacing:-.035em;text-align:center;line-height:1;margin-top:12px}
+.step{display:flex;align-items:center;gap:26px;margin-top:24px;background:rgba(10,10,11,.55);border:4px solid rgba(245,197,66,.7);border-radius:26px;padding:22px 30px;font-size:46px;font-weight:800;line-height:1.1;opacity:0}
+.step .n{flex:none;width:72px;height:72px;border-radius:50%;background:#d71928;color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900}
+.step.x .n{background:#fffdf7;color:#d71928}
+.st1{animation:pop .35s 6.6s both}.st2{animation:pop .35s 7.05s both}.st3{animation:pop .35s 7.5s both}.st4{animation:pop .35s 7.95s both}
+.rev{margin-top:26px;background:#fffdf7;color:#06281a;border-radius:24px;padding:22px 30px;font-size:40px;font-weight:800;line-height:1.2;opacity:0;animation:pop .4s 8.4s both;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center}
+.rev .stars{color:#e0a800;letter-spacing:.08em}
+/* scene 4 */
+.cta{font-size:92px;font-weight:900;line-height:1;text-align:center;letter-spacing:-.03em}
+.phone{margin-top:44px;text-align:center;font-size:124px;font-weight:900;letter-spacing:-.04em;color:#fff;animation:pulsen .8s 10s ease-in-out infinite alternate}
+@keyframes pulsen{to{transform:scale(1.06);color:#f5c542}}
+.info{text-align:center;margin-top:36px;font-size:44px;line-height:1.5;color:#e6f2ea;font-weight:500}
+.walk{text-align:center;margin-top:24px;font-size:36px;font-weight:800;color:#f5c542;letter-spacing:.12em;text-transform:uppercase}
+.gift{align-self:center;white-space:nowrap;margin-top:40px;background:#fffdf7;color:#06281a;font-size:38px;font-weight:900;padding:18px 34px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.gift b{color:#d71928}
+.bar{position:absolute;left:0;bottom:0;height:12px;background:#f5c542;animation:bar 12.4s linear forwards;z-index:6}
+@keyframes bar{from{width:0}to{width:100%}}
+</style></head><body>
+<div class="sky"></div>
+<div class="fx" id="fx"></div>
+<div class="lights"><svg viewBox="0 0 1080 90" id="lights"></svg></div>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+
+<div class="scene s1">
+  <div class="big">Phone won't<br><span class="gold">charge?</span> 🔌</div>
+  <div class="ph"><div class="scr"><div class="batt"><i></i></div><div class="pct">1%</div></div>
+    <div class="cable"><div class="tip"></div><div class="cord"></div></div>
+    <div class="nope">Not charging ✗</div></div>
+  <div class="reveal">Don't buy a new one yet.<br><span>Check the port 👀</span></div>
+</div>
+
+<div class="scene s2">
+  <div class="h2">The usual<br><span class="gold">suspect:</span></div>
+  <div class="port"><div class="slot"></div><div class="pins"></div>
+    <div class="lint"><b style="left:0px;top:30px;width:90px;height:60px"></b><b style="left:50px;top:10px;width:120px;height:80px"></b><b style="left:140px;top:35px;width:80px;height:55px"></b><b style="left:190px;top:5px;width:130px;height:95px"></b><b style="left:290px;top:25px;width:90px;height:65px"></b><b style="left:340px;top:10px;width:110px;height:85px"></b><b style="left:400px;top:40px;width:60px;height:45px"></b><b style="left:30px;top:60px;width:70px;height:40px"></b><b style="left:250px;top:60px;width:90px;height:40px"></b></div>
+    <div class="beam"></div></div>
+  <div class="stk b">🔦 Shine a light in</div>
+  <div class="stk a">POCKET LINT 🧶</div>
+  <div class="sub2">Packed in tight, so the<br>cable can't click in.</div>
+</div>
+
+<div class="scene s3">
+  <div class="kick">Before the holiday road trip 🎄</div>
+  <div class="h3">Do this:</div>
+  <div class="step st1"><span class="n">1</span>Power the phone off</div>
+  <div class="step st2"><span class="n">2</span>Shine a light into the port</div>
+  <div class="step st3 x"><span class="n">🚫</span>Never dig with pins or paper clips</div>
+  <div class="step st4"><span class="n">3</span>Still won't charge? Let us clean or fix it</div>
+  <div class="rev"><span class="stars">★★★★★</span> Shireen A. on Google:<br>charging port fixed in 20 minutes</div>
+</div>
+
+<div class="scene s4">
+  <div class="cta">Charge up before<br>the <span class="gold">holidays</span> 🎄</div>
+  <div class="phone">380-271-8085</div>
+  <div class="info">Call or walk in · 4257 E Main St, Whitehall</div>
+  <div class="walk">Open daily 10:30 AM – 8 PM</div>
+  <div class="gift">🎁 <b>FREE</b> screen protector with every repair</div>
+</div>
+<div class="bar"></div>
+<script>
+const fx=document.getElementById('fx');
+for(let i=0;i<26;i++){const d=document.createElement('div');d.className='flake';
+ const x=(i*137)%1080,dur=6+(i%5),del=-((i*1.7)%dur),s=10+(i*7)%22;
+ d.style.cssText=`left:${x}px;width:${s}px;height:${s}px;--dx:${(i%2?1:-1)*(60+(i*31)%120)}px;animation-duration:${dur}s;animation-delay:${del}s;opacity:${.45+(i%4)*.12}`;fx.appendChild(d);}
+const L=document.getElementById('lights');const cols=['#d71928','#f5c542','#2ecc71','#ffffff'];
+let s='<path d="M0 20 Q270 80 540 20 Q810 80 1080 20" stroke="#0a1a12" stroke-width="4" fill="none"/>';
+for(let i=0;i<17;i++){const x=30+i*63;const t=(x%540)/540;const y=20+60*4*t*(1-t);s+=`<circle class="bulb" cx="${x}" cy="${y+16}" r="13" fill="${cols[i%4]}" style="filter:drop-shadow(0 0 10px ${cols[i%4]})"/>`;}
+L.innerHTML=s;
+</script>
+</body></html>
