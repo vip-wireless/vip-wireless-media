@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px}
+body{background:#0a0a0b;font-family:Inter,sans-serif;color:#fff;overflow:hidden;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px}
+.glow{position:absolute;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,rgba(215,25,40,.38) 0%,rgba(215,25,40,0) 60%);left:240px;top:120px}
+.spot{position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.20) 0%,rgba(255,255,255,0) 62%);left:380px;top:330px}
+.logo{position:absolute;left:56px;top:50px;height:124px;overflow:hidden;width:456px;background:#0a0a0b;border:2px solid rgba(255,255,255,.12);border-radius:62px;box-shadow:0 12px 30px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:0 36px;z-index:6}
+.logo img{mix-blend-mode:lighten;width:100%;height:auto;display:block}
+.tag{position:absolute;right:64px;top:92px;font-size:22px;font-weight:600;letter-spacing:.14em;color:#8e8e96;text-transform:uppercase}
+.head{position:absolute;left:64px;top:224px;width:560px;z-index:5}
+.kicker{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0a0a0b;font-weight:800;font-size:24px;letter-spacing:.08em;padding:10px 18px;border-radius:6px;text-transform:uppercase}
+h1{font-size:104px;line-height:.93;font-weight:900;letter-spacing:-.04em;margin-top:24px}
+h1 .free{display:inline-block;color:#fff;background:#d71928;padding:4px 20px 10px;border-radius:14px;transform:rotate(-3deg);margin:10px 0 6px -6px;box-shadow:0 18px 40px rgba(215,25,40,.45)}
+.sub{font-size:30px;line-height:1.3;color:#c4c4cc;margin-top:26px;font-weight:500;width:410px}
+.sub b{color:#fff}
+.phones{position:absolute;right:30px;top:396px;width:560px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.7));z-index:3}
+.floor{position:absolute;right:70px;top:838px;width:500px;height:50px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),rgba(0,0,0,0) 70%);z-index:2}
+/* gift tag */
+.gift{position:absolute;right:250px;top:690px;width:270px;transform:rotate(-8deg);z-index:4}
+.gift .card{background:#f7f5f2;color:#111;border-radius:12px 12px 12px 12px;padding:20px 24px 18px 66px;position:relative;box-shadow:0 18px 36px rgba(0,0,0,.55);clip-path:polygon(18% 0,100% 0,100% 100%,18% 100%,0 50%)}
+.gift .hole{position:absolute;left:30px;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:50%;background:#0a0a0b}
+.gift .l{font-size:19px;font-weight:700;color:#77777f;letter-spacing:.08em;text-transform:uppercase}
+.gift .v{font-size:32px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.gift .v.r{color:#d71928}
+.badge{position:absolute;right:58px;top:330px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,#f4b400 55%,#c98a00);color:#1a1200;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(12deg);box-shadow:0 20px 40px rgba(0,0,0,.5),inset 0 0 0 6px rgba(255,255,255,.35);z-index:5}
+.badge b{font-size:56px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.badge span{font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+/* equation */
+.eq{position:absolute;left:64px;right:64px;top:930px;display:flex;align-items:center;gap:14px}
+.eq .c{flex:1;border-radius:22px;padding:22px 20px;text-align:center;font-weight:800;font-size:29px;line-height:1.15;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.18);min-height:142px;display:flex;flex-direction:column;justify-content:center}
+.eq .c small{display:block;font-size:19px;font-weight:700;color:#9a9aa2;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.eq .c.r{background:#d71928;border-color:#d71928;box-shadow:0 18px 40px rgba(215,25,40,.4)}
+.eq .c.r small{color:#ffd0d4}
+.eq .op{font-size:52px;font-weight:900;color:#ff3b4a;width:34px;text-align:center}
+.foot{position:absolute;left:64px;right:64px;bottom:46px;background:#fff;color:#0a0a0b;border-radius:28px;padding:26px 34px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.foot .cta{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#d71928}
+.foot .tel{font-size:70px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.foot .addr{font-size:21px;color:#55555d;margin-top:4px;font-weight:600}
+.foot .walk{text-align:right;font-size:24px;font-weight:800;line-height:1.35;color:#0a0a0b}
+.foot .walk span{color:#d71928}
+</style></head>
+<body>
+<div class="grid"></div><div class="glow"></div><div class="spot"></div>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+<div class="tag">Whitehall · Columbus</div>
+
+<div class="head">
+  <div class="kicker">🎁 Gift to yourself</div>
+  <h1>Unwrap a<br><span class="free">FREE</span><br>phone.</h1>
+  <p class="sub">New activation? Your next phone could be <b>on us.</b></p>
+</div>
+
+<div class="badge"><b>FREE</b><span>Phone</span></div>
+<img class="phones" src="../../_kit/photos/offer_phones/free_phone_cutout_alt.png">
+<div class="floor"></div>
+<div class="gift"><div class="card"><div class="hole"></div>
+  <div class="l">To</div><div class="v">You 🎄</div>
+  <div class="l" style="margin-top:8px">From</div><div class="v r">VIP</div>
+</div></div>
+
+<div class="eq">
+  <div class="c"><small>Step 1</small>New activation</div>
+  <div class="op">+</div>
+  <div class="c"><small>Step 2</small>3 months paid in advance</div>
+  <div class="op">=</div>
+  <div class="c r"><small>You get</small>A FREE phone</div>
+</div>
+
+<div class="foot">
+  <div><div class="cta">Call to claim yours</div><div class="tel">380-271-8085</div><div class="addr">4257 E Main St, Whitehall · Open daily 10:30–8</div></div>
+  <div class="walk">Call, text<br><span>or walk in</span></div>
+</div>
+</body></html>
