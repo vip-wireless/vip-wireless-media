@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* HOLIDAY look — battery fix x winter solstice (longest night), 2026-12-21 */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fffdf7}
+body{background:linear-gradient(175deg,#03120d 0%,#07301f 55%,#0d4a30 78%,#7a0f18 100%)}
+.sky{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.14),transparent 60%);animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.12)}}
+.lights{position:absolute;left:0;right:0;top:250px;height:90px;z-index:2}
+.lights svg{overflow:visible;width:100%;height:100%}
+.bulb{animation:blink 1s steps(1) infinite}
+.bulb:nth-child(odd){animation-delay:.5s}
+@keyframes blink{50%{opacity:.35}}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:1}
+.flake{position:absolute;top:-120px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),2100px)}}
+.logo{position:absolute;left:330px;top:110px;height:116px;width:420px;overflow:hidden;background:#0a0a0b;border-radius:58px;box-shadow:0 14px 34px rgba(0,0,0,.35);z-index:5;display:flex;align-items:center;justify-content:center;padding:0 36px}
+.logo img{mix-blend-mode:lighten;width:100%;height:auto;display:block}
+.scene{position:absolute;left:80px;right:80px;top:300px;bottom:330px;display:flex;flex-direction:column;justify-content:center;opacity:0;z-index:3}
+@keyframes popin{0%{opacity:0;transform:scale(.6) rotate(-6deg)}10%{opacity:1;transform:scale(1.04) rotate(1deg)}16%{transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.1)}}
+@keyframes slidein{0%{opacity:0;transform:translateX(700px)}10%{opacity:1;transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-700px)}}
+@keyframes dropin{0%{opacity:0;transform:translateY(-500px)}9%{opacity:1;transform:translateY(20px)}14%{transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(60px)}}
+@keyframes inhold{0%{opacity:0;transform:scale(.9)}12%{opacity:1;transform:none}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;scale:.3}70%{opacity:1;scale:1.15}100%{opacity:1;scale:1}}
+.s1{animation:popin 3.2s .05s both}
+.s2{animation:slidein 3s 3.25s both}
+.s3{animation:dropin 3.1s 6.25s both}
+.s4{animation:inhold 3.1s 9.35s both}
+.tag{display:inline-block;align-self:center;background:#d71928;color:#fff;font-weight:800;font-size:36px;letter-spacing:.1em;padding:12px 24px;border-radius:10px;text-transform:uppercase;margin-bottom:26px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.big{font-size:104px;font-weight:900;line-height:.98;letter-spacing:-.035em;text-align:center;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.gold{color:#f5c542}
+
+
+.moon{position:absolute;right:70px;top:98px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fffbe6,#f3dfa0 70%);box-shadow:0 0 90px 30px rgba(245,220,140,.35);z-index:1;animation:arc 12.4s linear both}
+@keyframes arc{from{transform:translate(-800px,0)}to{transform:translate(0,0)}}
+/* scene 1 */
+.ph{position:relative;align-self:center;margin-top:50px;width:430px;height:640px;border-radius:64px;background:#0a0a0b;box-shadow:inset 0 0 0 10px #2a2a2e,0 30px 60px rgba(0,0,0,.5);animation:buzz .08s 2.35s linear 6 alternate both}
+@keyframes buzz{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+.scr{position:absolute;inset:24px;border-radius:46px;background:linear-gradient(180deg,#0f2f4a,#0a5038);overflow:hidden}
+.st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;animation:show .55s steps(1) both}
+@keyframes show{0%,99%{opacity:1}100%{opacity:0}}
+.st .t{font-size:92px;font-weight:800;letter-spacing:-.04em}
+.st .t small{font-size:42px;font-weight:700;letter-spacing:0}
+.batt{position:relative;width:240px;height:112px;border:8px solid #fff;border-radius:22px;margin-top:40px}
+.batt::after{content:"";position:absolute;right:-26px;top:30px;width:14px;height:36px;background:#fff;border-radius:0 8px 8px 0}
+.batt i{position:absolute;left:8px;top:8px;bottom:8px;border-radius:9px}
+.p{font-size:88px;font-weight:900;margin-top:20px}
+.off{position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center;font-size:150px;opacity:0;animation:inh .01s 2.3s both}
+@keyframes inh{to{opacity:1}}
+.uh{align-self:center;margin-top:46px;background:#d71928;color:#fff;font-size:58px;font-weight:900;padding:16px 34px;border-radius:18px;opacity:0;animation:pop .35s 2.4s both;box-shadow:0 14px 34px rgba(0,0,0,.4);white-space:nowrap}
+/* scene 2 */
+.h2{font-size:104px;font-weight:900;letter-spacing:-.04em;text-align:center;line-height:1;text-shadow:0 8px 30px rgba(0,0,0,.35);margin-bottom:30px}
+.step{display:flex;align-items:center;gap:30px;margin-top:28px;background:rgba(6,16,12,.72);border:4px solid rgba(245,197,66,.75);border-radius:30px;padding:34px 34px;font-size:54px;font-weight:800;line-height:1.12;opacity:0}
+.step .n{flex:none;font-size:76px}
+.st1{animation:pop .35s 3.9s both}.st2{animation:pop .35s 4.5s both}.st3{animation:pop .35s 5.1s both}
+.ver{align-self:center;margin-top:48px;background:#f5c542;color:#06281a;font-size:54px;font-weight:900;padding:16px 34px;border-radius:18px;opacity:0;animation:pop .4s 5.7s both;text-align:center}
+/* scene 3 */
+.full{position:relative;align-self:center;width:620px;height:250px;border:14px solid #fff;border-radius:48px;margin:44px 26px 0 0}
+.full::after{content:"";position:absolute;right:-46px;top:66px;width:24px;height:90px;background:#fff;border-radius:0 14px 14px 0}
+.full i{position:absolute;left:14px;top:14px;bottom:14px;width:0;border-radius:26px;background:linear-gradient(90deg,#1f9d55,#2ecc71);animation:fill 1.1s 7.1s ease-out both}
+@keyframes fill{to{width:564px}}
+.full b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:108px;font-weight:900;letter-spacing:-.03em;text-shadow:0 5px 16px rgba(0,0,0,.45);opacity:0;animation:pop .4s 7.6s both}
+.fp{align-self:center;margin-top:36px;font-size:50px;font-weight:900;text-align:center}
+.rev{margin-top:36px;background:#fffdf7;color:#06281a;border-radius:28px;padding:30px 34px;font-size:44px;font-weight:800;line-height:1.25;opacity:0;animation:pop .4s 8.1s both;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center}
+.rev .stars{color:#e0a800;letter-spacing:.08em}
+.fine{margin-top:34px;font-size:32px;line-height:1.35;font-weight:600;text-align:center;color:#e6f2ea}
+/* scene 4 */
+.cta{font-size:100px;font-weight:900;line-height:1.02;text-align:center;letter-spacing:-.035em}
+.phone{margin-top:50px;text-align:center;font-size:124px;font-weight:900;letter-spacing:-.04em;color:#fff;animation:pulsen .8s 10.2s ease-in-out infinite alternate}
+@keyframes pulsen{to{transform:scale(1.06);color:#f5c542}}
+.info{text-align:center;margin-top:36px;font-size:44px;line-height:1.5;color:#e6f2ea;font-weight:500}
+.walk{text-align:center;margin-top:24px;font-size:36px;font-weight:800;color:#f5c542;letter-spacing:.12em;text-transform:uppercase}
+.gift{align-self:center;white-space:nowrap;margin-top:44px;background:#fffdf7;color:#06281a;font-size:38px;font-weight:900;padding:18px 34px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.gift b{color:#d71928}
+.bar{position:absolute;left:0;bottom:0;height:12px;background:#f5c542;animation:bar 12.4s linear forwards;z-index:6}
+@keyframes bar{from{width:0}to{width:100%}}
+</style></head><body>
+<div class="sky"></div><div class="moon"></div>
+<div class="fx" id="fx"></div>
+<div class="lights"><svg viewBox="0 0 1080 90" id="lights"></svg></div>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+
+<div class="scene s1">
+  <div class="big">Longest night<br>of the year <span class="gold">🌙</span></div>
+  <div class="ph"><div class="scr"><div class="st" style="animation-delay:0.05s;animation-duration:.57s;animation-fill-mode:both"><div class="t">5:15<small> PM</small></div><div class="batt"><i style="width:166px;background:#2ecc71"></i></div><div class="p" style="color:#2ecc71">80%</div></div><div class="st" style="animation-delay:0.61s;animation-duration:.57s;animation-fill-mode:forwards"><div class="t">6:40<small> PM</small></div><div class="batt"><i style="width:95px;background:#f5c542"></i></div><div class="p" style="color:#f5c542">46%</div></div><div class="st" style="animation-delay:1.17s;animation-duration:.57s;animation-fill-mode:forwards"><div class="t">7:55<small> PM</small></div><div class="batt"><i style="width:39px;background:#ff7a2f"></i></div><div class="p" style="color:#ff7a2f">19%</div></div><div class="st" style="animation-delay:1.73s;animation-duration:.57s;animation-fill-mode:forwards"><div class="t">9:10<small> PM</small></div><div class="batt"><i style="width:10px;background:#ff3b30"></i></div><div class="p" style="color:#ff3b30">1%</div></div><div class="off">🪫</div></div></div>
+  <div class="uh">Your battery didn't make it 💀</div>
+</div>
+<div class="scene s2">
+  <div class="h2">Sound <span class="gold">familiar?</span></div>
+  <div class="step st1"><span class="n">🍽️</span>Dead before dinner</div>
+  <div class="step st2"><span class="n">📉</span>Shuts off at 20%</div>
+  <div class="step st3"><span class="n">🔌</span>Lives on the charger</div>
+  <div class="ver">Could just need a new battery</div>
+</div>
+<div class="scene s3">
+  <div class="h2" style="margin:0">New battery in</div>
+  <div class="full"><i></i><b>~15 min*</b></div>
+  <div class="fp">while you wait, in Whitehall 📍</div>
+  <div class="rev"><span class="stars">★★★★★</span><br>“They were able to quickly replace my phone battery so I could use my phone the same day.”<br>Kennedy S. · Google review</div>
+  <div class="fine">*Most iPhone screens and batteries. Back glass and other repairs may take longer and depend on parts availability.</div>
+</div>
+<div class="scene s4">
+  <div class="cta">Make it to<br><span class="gold">Christmas morning</span></div>
+  <div class="phone">380-271-8085</div>
+  <div class="info">Call or walk in · 4257 E Main St, Whitehall</div>
+  <div class="walk">iPhone &amp; Android repair · Columbus</div>
+  <div class="gift">🎁 <b>FREE</b> screen protector with every repair</div>
+</div>
+<div class="bar"></div>
+<script>
+const fx=document.getElementById('fx');
+for(let i=0;i<26;i++){const d=document.createElement('div');d.className='flake';
+ const x=(i*137)%1080,dur=6+(i%5),del=-((i*1.7)%dur),s=10+(i*7)%22;
+ d.style.cssText=`left:${x}px;width:${s}px;height:${s}px;--dx:${(i%2?1:-1)*(60+(i*31)%120)}px;animation-duration:${dur}s;animation-delay:${del}s;opacity:${.45+(i%4)*.12}`;fx.appendChild(d);}
+const L=document.getElementById('lights');const cols=['#d71928','#f5c542','#2ecc71','#ffffff'];
+let s='<path d="M0 20 Q270 80 540 20 Q810 80 1080 20" stroke="#0a1a12" stroke-width="4" fill="none"/>';
+for(let i=0;i<17;i++){const x=30+i*63;const t=(x%540)/540;const y=20+60*4*t*(1-t);s+=`<circle class="bulb" cx="${x}" cy="${y+16}" r="13" fill="${cols[i%4]}" style="filter:drop-shadow(0 0 10px ${cols[i%4]})"/>`;}
+L.innerHTML=s;
+</script>
+</body></html>
