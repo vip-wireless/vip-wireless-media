@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px}
+body{background:#f7f5f2;font-family:Inter,sans-serif;color:#141416;overflow:hidden;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.045) 1px,transparent 1px);background-size:60px 60px}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(215,25,40,.15) 0%,rgba(215,25,40,0) 65%);right:-300px;top:40px}
+.logo{position:absolute;left:56px;top:50px;height:124px;overflow:hidden;width:456px;background:#0a0a0b;border-radius:62px;box-shadow:0 12px 30px rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center;padding:0 36px}
+.logo img{mix-blend-mode:lighten;width:100%;height:auto;display:block}
+.tag{position:absolute;right:64px;top:92px;font-size:22px;font-weight:600;letter-spacing:.14em;color:#6e6e76;text-transform:uppercase}
+.head{position:absolute;left:64px;top:220px;width:540px}
+.kicker{display:inline-block;background:#d71928;color:#fff;font-weight:800;font-size:24px;letter-spacing:.12em;padding:10px 18px;border-radius:6px;text-transform:uppercase}
+h1{font-size:88px;line-height:.96;font-weight:900;letter-spacing:-.03em;margin-top:26px}
+h1 span{color:#d71928}
+.sub{font-size:30px;line-height:1.3;color:#4a4a52;margin-top:24px;font-weight:500;width:440px}
+.sub b{color:#141416}
+/* phones */
+.ph{position:absolute;width:230px;height:470px;border-radius:44px;box-shadow:0 30px 60px rgba(0,0,0,.28)}
+.front{right:250px;top:230px;background:#141416;padding:12px;transform:rotate(-7deg);z-index:2}
+.front .scr{width:100%;height:100%;border-radius:34px;background:linear-gradient(160deg,#2b3a67 0%,#6b3a7a 55%,#d71928 120%);position:relative;overflow:hidden}
+.front .isl{position:absolute;left:50%;top:14px;width:76px;height:22px;margin-left:-38px;background:#000;border-radius:12px}
+.back{right:60px;top:270px;background:linear-gradient(160deg,#f4d9df,#e9b8c4);border:10px solid #cfa3ae;transform:rotate(8deg);z-index:1;overflow:hidden}
+.cam{position:absolute;left:16px;top:16px;width:100px;height:100px;border-radius:26px;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 2px rgba(0,0,0,.06)}
+.cam i{position:absolute;width:38px;height:38px;border-radius:50%;background:#1b1b1f;box-shadow:0 0 0 5px #b98995}
+.cam i:nth-child(1){left:9px;top:9px}.cam i:nth-child(2){left:53px;top:53px}
+.crack{position:absolute;inset:0;width:100%;height:100%}
+.stk{position:absolute;font-weight:900;font-size:26px;padding:10px 18px;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.2);z-index:5;letter-spacing:.04em}
+.s1{right:395px;top:216px;background:#141416;color:#fff;transform:rotate(-10deg)}
+.s2{right:40px;top:250px;background:#d71928;color:#fff;transform:rotate(9deg)}
+.fixed{position:absolute;right:120px;top:690px;background:#fff;border:3px solid #1f9d55;color:#1f9d55;font-weight:900;font-size:30px;padding:12px 24px;border-radius:40px;transform:rotate(-4deg);z-index:6;box-shadow:0 12px 28px rgba(0,0,0,.15)}
+/* review */
+.rev{position:absolute;left:64px;right:64px;top:790px;background:#fff;border-radius:28px;padding:34px 40px 30px;box-shadow:0 18px 44px rgba(0,0,0,.10);border:2px solid rgba(0,0,0,.06)}
+.rev .top{display:flex;align-items:center;gap:18px}
+.av{width:64px;height:64px;border-radius:50%;background:#141416;color:#fff;font-weight:900;font-size:28px;display:flex;align-items:center;justify-content:center}
+.nm{font-size:28px;font-weight:800}
+.nm small{display:block;font-size:20px;color:#6e6e76;font-weight:600;margin-top:2px}
+.stars{margin-left:auto;color:#f5b301;font-size:36px;letter-spacing:4px}
+.q{font-size:37px;line-height:1.22;font-weight:800;margin-top:20px;letter-spacing:-.01em}
+.q span{background:linear-gradient(transparent 60%,rgba(215,25,40,.22) 60%)}
+.chips{display:flex;gap:14px;margin-top:20px}
+.chip{background:#f7f5f2;border-radius:40px;padding:10px 20px;font-size:21px;font-weight:800;color:#3a3a40}
+.chip b{color:#d71928}
+.foot{position:absolute;left:64px;right:64px;bottom:52px;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid rgba(0,0,0,.1);padding-top:24px}
+.foot .tel{font-size:56px;font-weight:900;letter-spacing:-.01em}
+.foot .addr{font-size:23px;color:#5c5c64;margin-top:6px;font-weight:500}
+.foot .walk{text-align:right;font-size:23px;font-weight:700;color:#d71928;letter-spacing:.08em;text-transform:uppercase;line-height:1.5}
+</style></head>
+<body>
+<div class="grid"></div><div class="glow"></div>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+<div class="tag">Whitehall · Columbus</div>
+
+<div class="head">
+  <div class="kicker">Real Google review ⭐</div>
+  <h1>Cracked<br>the front<br><span>AND</span> the<br>back? 😬</h1>
+  <p class="sub">Front screen. Back glass.<br><b>We fix both.</b></p>
+</div>
+
+<div class="ph back"><div class="cam"><i></i><i></i></div>
+  <svg class="crack" viewBox="0 0 210 450"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".95">
+  <path d="M140 300 L105 250 L120 190 L90 140"/><path d="M140 300 L190 270 L210 280"/><path d="M140 300 L160 360 L150 450"/><path d="M140 300 L80 330 L20 320 L0 340"/><path d="M105 250 L60 240 L30 200"/><path d="M160 360 L200 390"/><path d="M80 330 L70 400 L40 450"/></g>
+  <g fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.2"><path d="M141 302 L106 252 L121 192"/><path d="M141 302 L81 332 L21 322"/></g></svg>
+</div>
+<div class="ph front"><div class="scr"><div class="isl"></div>
+  <svg class="crack" viewBox="0 0 206 446"><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".92">
+  <path d="M70 160 L110 120 L130 60 L160 0"/><path d="M70 160 L20 130 L0 140"/><path d="M70 160 L60 230 L90 300 L80 446"/><path d="M70 160 L140 200 L206 190"/><path d="M110 120 L170 110"/><path d="M60 230 L0 260"/><path d="M90 300 L150 330 L206 320"/><path d="M140 200 L160 260"/></g>
+  <circle cx="70" cy="160" r="9" fill="rgba(255,255,255,.7)"/></svg>
+</div></div>
+<div class="stk s1">FRONT 💥</div>
+<div class="stk s2">BACK 💥</div>
+<div class="fixed">✓ Both fixed</div>
+
+<div class="rev">
+  <div class="top"><div class="av">V</div><div class="nm">Victor B.<small>Google review · iPhone 15</small></div><div class="stars">★★★★★</div></div>
+  <p class="q">“Very fast service! <span>Fixed my iPhone 15’s both front and back screen.</span> Their price is very reasonable as well. Highly recommended!”</p>
+  <div class="chips"><div class="chip">⭐ <b>4.9</b> on Google</div><div class="chip">🎁 <b>FREE</b> screen protector with every repair</div></div>
+</div>
+
+<div class="foot">
+  <div><div class="tel">380-271-8085</div><div class="addr">4257 E Main St, Columbus (Whitehall) · Open daily 10:30–8</div></div>
+  <div class="walk">Call, text<br>or walk in</div>
+</div>
+</body></html>
