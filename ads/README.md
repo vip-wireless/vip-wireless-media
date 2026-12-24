@@ -33,7 +33,7 @@ Script: "Cracked screen? Don't buy a new phone! / Bring it to VIP Wireless in Wh
 ## Ad 03 — FREE PHONE (ads/ad03_free_phone/, 2026-12-23)
 | File | What it is |
 |---|---|
-| vip_ad03_free_phone.mp4 | 18.4s finished ad, energetic male voice, music, SFX, confetti. Boost-ready. |
+| vip_ad03_free_phone_male.mp4 / _female.mp4 | 18.4s finished ad, energetic male or female voice (female lines time-fitted to the same visuals), music, sound effects, confetti. Boost-ready. |
 | free_phone_broll.mp4 | 10s clean footage: the approved free-phone hero image animated (slow push-in, light sweep) with Higgsfield. No text. |
 | free_phone_hero_1080x1920.png | Hero image extended to vertical (start frame). |
 Script: "Want a FREE phone? Yes, free! / At VIP Wireless in Whitehall, start a new activation and pay three months in advance… / and the phone is on us! / Want a different phone? Ask about financing with Acima. / VIP Wireless! Call 3-8-0, 2-7-1, 8-0-8-5!"
@@ -42,7 +42,13 @@ Financing is its own line, never in the FREE headline (the free phone isn't fina
 ## Ad 04 — Unlocked phones (ads/ad04_unlocked/, 2026-12-23)
 | File | What it is |
 |---|---|
-| vip_ad04_unlocked_phones.mp4 | 19.8s finished ad, energetic male voice, music, SFX. Boost-ready. |
+| vip_ad04_unlocked_phones_male.mp4 / _female.mp4 | 19.8s finished ad, energetic male or female voice, music, sound effects. Boost-ready. |
 | vip_inhand_iphones_polished.png | Owner's in-hand boxed iPhones photo (photo_06), polished with Higgsfield: sharper, vertical, clutter/price signs replaced by a blurred generic store background. |
 | unlocked_broll.mp4 | 12s clean AI footage: unbranded phones on a display, unboxing, phone lights up (red wallpaper). No text. |
 Script: "Need a new phone? We've got you! / VIP Wireless in Whitehall has iPhones and Androids, new and used! / Pay over time with lease-to-own financing through Acima. / Stock changes fast, so call and check what's in today! / VIP Wireless! Call 3-8-0, 2-7-1, 8-0-8-5!"
+
+## Sound update (2026-12-23, owner: old background sounds were irritating)
+- All ads now use `ads/_sfx/` (realistic effects generated with Higgsfield Mirelo SFX 2.0: crack, swoosh, pop, chime, confetti, tick, unbox), fewer and quieter, matched to what is on screen. The synthesized `_kit/sfx` set is no longer used in ads.
+- New smoother music per ad: `music_smooth.mp3` (ElevenLabs Music), mixed lower and ducked under the voice.
+- The phone number on every end card is all white (owner: don't make 8085 red).
+- Female versions: `_warp.py` fits each female line to the male line timing so both share the same visuals.

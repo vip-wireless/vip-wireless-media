@@ -13,14 +13,14 @@ ffmpeg -loglevel error -y -i ../raw/vip_ad_screen_repair_v3.mp4 -framerate 30 -i
 drawbox=x=0:y=0:w=iw:h=ih:color=white@0.55:t=fill:enable='between(t,$C1,$C1+0.07)+between(t,$C2,$C2+0.07)',\
 trim=0:$T,setpts=PTS-STARTPTS[b];[b][1:v]overlay=0:0:eof_action=repeat,format=yuv420p[v]" -t $T \
 -map "[v]" -an -c:v libx264 -crf 15 -preset veryfast $S/video.mp4
-X=../../_kit/sfx
+X=../_sfx
 d(){ python3 -c "print(int(max(0,$1)*1000))"; }
-ffmpeg -loglevel error -y -i vo_${g}_tight.wav -i music19.mp3 -i $X/crack.wav -i $X/whoosh.wav -i $X/whoosh.wav -i $X/whoosh.wav -i $X/ding.wav -i $X/whoosh.wav -i $X/ding.wav -filter_complex "\
+ffmpeg -loglevel error -y -i vo_${g}_tight.wav -i music_smooth.mp3 -i $X/crack.wav -i $X/swoosh.wav -i $X/tick.wav -i $X/chime.wav -i $X/swoosh.wav -filter_complex "\
 [0:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=60|60,volume=1.5,asplit=2[vo][sc];\
-[1:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:$T,afade=t=out:st=$(python3 -c "print($T-0.35)"):d=0.35,volume=0.55[m];\
+[1:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:$T,afade=t=out:st=$(python3 -c "print($T-0.35)"):d=0.35,volume=0.42[m];\
 [m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=250[md];\
-[2:a]volume=0.5,adelay=0|0[s1];[3:a]volume=0.45,adelay=$(d $L2-0.12)|$(d $L2-0.12)[s2];[4:a]volume=0.35,adelay=$(d $C2-0.1)|$(d $C2-0.1)[s3];\
-[5:a]volume=0.4,adelay=$(d $L3-0.1)|$(d $L3-0.1)[s4];[6:a]volume=0.5,adelay=$(d $L4+0.75)|$(d $L4+0.75)[s5];[7:a]volume=0.45,adelay=$(d $L5-0.12)|$(d $L5-0.12)[s6];[8:a]volume=0.35,adelay=$(d $N3)|$(d $N3)[s7];\
-[vo][md][s1][s2][s3][s4][s5][s6][s7]amix=inputs=9:duration=first:normalize=0,apad,atrim=0:$T,loudnorm=I=-14:TP=-1.5:LRA=7[a]" -map "[a]" -ar 48000 -c:a aac -b:a 192k $S/audio.m4a
+[2:a]volume=0.55[s1];[3:a]volume=0.35,adelay=$(d $L2-0.15)|$(d $L2-0.15)[s2];[4:a]volume=0.22,atrim=0:$(python3 -c "print($L4-$L3-0.3)"),afade=t=out:st=$(python3 -c "print($L4-$L3-0.6)"):d=0.3,adelay=$(d $L3+0.2)|$(d $L3+0.2)[s3];\
+[5:a]volume=0.4,adelay=$(d $L4+0.75)|$(d $L4+0.75)[s4];[6:a]volume=0.35,adelay=$(d $L5-0.15)|$(d $L5-0.15)[s5];\
+[vo][md][s1][s2][s3][s4][s5]amix=inputs=7:duration=first:normalize=0,apad,atrim=0:$T,loudnorm=I=-14:TP=-1.5:LRA=7[a]" -map "[a]" -ar 48000 -c:a aac -b:a 192k $S/audio.m4a
 ffmpeg -loglevel error -y -i $S/video.mp4 -i $S/audio.m4a -map 0:v -map 1:a -c:v copy -c:a copy -shortest -movflags +faststart vip_ad02_vip_wireless_15min_$g.mp4
 echo built $g $(ffprobe -v error -show_entries format=duration -of csv=p=0 vip_ad02_vip_wireless_15min_$g.mp4)
