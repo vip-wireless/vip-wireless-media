@@ -26,3 +26,23 @@ Built from raw/vip_ad_screen_repair_v3.mp4 + endcard. Evergreen, Boost-ready.
 | vo_male.mp3 / vo_female.mp3 / music19.mp3 | Raw voice and music. |
 
 Script: "Cracked screen? Don't buy a new phone! / Bring it to VIP Wireless in Whitehall! / Most iPhone screens are fixed in about fifteen minutes, while you wait! / And every repair gets a FREE screen protector! / VIP Wireless! Call three, eight, zero… two, seven, one… eight, zero, eight, five!"
+
+## Shared build kit (ads/)
+`_ad_base.css`, `_ad_base.js` (text styles, confetti, end card), `_render_overlay.py`, `_assemble.sh` (overlay + voice + ducked music + SFX, loudness -14 LUFS), `_snap.py` (preview frames).
+
+## Ad 03 — FREE PHONE (ads/ad03_free_phone/, 2026-12-23)
+| File | What it is |
+|---|---|
+| vip_ad03_free_phone.mp4 | 18.4s finished ad, energetic male voice, music, SFX, confetti. Boost-ready. |
+| free_phone_broll.mp4 | 10s clean footage: the approved free-phone hero image animated (slow push-in, light sweep) with Higgsfield. No text. |
+| free_phone_hero_1080x1920.png | Hero image extended to vertical (start frame). |
+Script: "Want a FREE phone? Yes, free! / At VIP Wireless in Whitehall, start a new activation and pay three months in advance… / and the phone is on us! / Want a different phone? Ask about financing with Acima. / VIP Wireless! Call 3-8-0, 2-7-1, 8-0-8-5!"
+Financing is its own line, never in the FREE headline (the free phone isn't financed). No carrier, models, prices or end date.
+
+## Ad 04 — Unlocked phones (ads/ad04_unlocked/, 2026-12-23)
+| File | What it is |
+|---|---|
+| vip_ad04_unlocked_phones.mp4 | 19.8s finished ad, energetic male voice, music, SFX. Boost-ready. |
+| vip_inhand_iphones_polished.png | Owner's in-hand boxed iPhones photo (photo_06), polished with Higgsfield: sharper, vertical, clutter/price signs replaced by a blurred generic store background. |
+| unlocked_broll.mp4 | 12s clean AI footage: unbranded phones on a display, unboxing, phone lights up (red wallpaper). No text. |
+Script: "Need a new phone? We've got you! / VIP Wireless in Whitehall has iPhones and Androids, new and used! / Pay over time with lease-to-own financing through Acima. / Stock changes fast, so call and check what's in today! / VIP Wireless! Call 3-8-0, 2-7-1, 8-0-8-5!"

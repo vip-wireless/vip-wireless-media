@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../_ad_base.css"><style>
+.free b{display:inline-block;font-size:250px;font-weight:900;letter-spacing:-.05em;color:#fff;background:#d71928;padding:0 54px 12px;border-radius:44px;box-shadow:0 0 0 8px #fff,0 30px 80px rgba(0,0,0,.35)}
+.dark{color:#0a0a0b;text-shadow:0 4px 20px rgba(255,255,255,.7)}
+.plus{font-size:110px;font-weight:900;color:#d71928;text-shadow:0 4px 18px rgba(255,255,255,.8)}
+</style></head><body><div id="root"></div><script src="../_ad_base.js"></script><script>
+let h='';
+// small logo
+h+=E('logo',LOGO,`up .3s 0s both, out .2s 2.15s forwards`);
+h+=E('logo',LOGO,`up .3s 4.3s both, out .2s 12.4s forwards`);
+// S1 0-2.35
+h+=E('c free',`<b>FREE</b>`,`in .4s .05s both, out .2s 2.2s forwards`,'top:250px');
+h+=E('c',`<span class="card" style="font-size:120px;padding:10px 46px;letter-spacing:-.04em">PHONE?</span>`,`up .3s .35s both, out .2s 2.2s forwards`,'top:545px');
+h+=E('c',`<span class="stk">Yes, FREE! 🎉</span>`,`pop .3s 1.11s both, shake .25s 1.76s 2, out .2s 2.2s forwards`,'top:730px');
+h+=confetti(1.76,540,420);
+// S2 2.35-7.43
+h+=E('bigl',LOGO,`in .4s 2.35s both, out .2s 4.25s forwards`,'top:300px');
+h+=E('c',`<span class="chip">📍 Whitehall · Columbus</span>`,`up .3s 3.0s both, out .2s 4.25s forwards`,'top:560px');
+h+=E('c',`<span class="card">📲 New activation</span>`,`pop .35s 4.45s both, out .2s 7.45s forwards`,'top:260px');
+h+=E('c',`<div class="plus">+</div>`,`pop .3s 5.3s both, out .2s 7.45s forwards`,'top:400px');
+h+=E('c',`<span class="card">🗓️ 3 months paid<br>in advance</span>`,`pop .35s 5.8s both, out .2s 7.45s forwards`,'top:540px;line-height:1.1');
+// S3 7.62-9.12
+h+=E('c',`<div class="plus">=</div>`,`pop .3s 7.55s both, out .2s 9.15s forwards`,'top:230px');
+h+=E('c free',`<b style="font-size:190px">FREE</b>`,`in .4s 7.7s both, out .2s 9.15s forwards`,'top:370px');
+h+=E('c',`<span class="card" style="font-size:100px;padding:10px 46px">PHONE 🎁</span>`,`up .3s 8.0s both, out .2s 9.15s forwards`,'top:640px');
+h+=confetti(7.75,540,500,56);
+// S4 9.31-12.26 financing (separate from FREE headline)
+h+=E('c',`<span class="card" style="font-size:80px;line-height:1.05;background:#fff;color:#0a0a0b;border-color:#fff">Want a different<br>phone? 🤔</span>`,`up .3s 9.31s both, out .2s 12.3s forwards`,'top:280px');
+h+=E('c',`<span class="card" style="font-size:52px">💳 Financing available<br>through Acima</span>`,`pop .35s 10.55s both, out .2s 12.3s forwards`,'top:590px;line-height:1.15');
+h+=E('c',`<span class="chip" style="font-size:40px">Ask us for details</span>`,`up .3s 11.3s both, out .2s 12.3s forwards`,'top:830px');
+// S5 end card
+h+=endcard(12.48,13.9,15.25,16.37,'🎁 Call to claim yours');
+document.getElementById('root').innerHTML=h;
+</script></body></html>
