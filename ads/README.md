@@ -13,8 +13,16 @@ The b-roll is illustrative AI footage, not a real customer repair. When it runs 
 Built from raw/vip_ad_screen_repair_v3.mp4 + endcard. Evergreen, Boost-ready.
 | File | What it is |
 |---|---|
-| vip_ad01_cracked_screen_15min_vo_male.mp4 | 16s finished ad with male AI voiceover (ElevenLabs v4 Turbo, "Brooks") over light ambient sound. |
-| vip_ad01_cracked_screen_15min_vo_female.mp4 | Same ad, female AI voiceover ("Maya"). |
 | vip_ad01_cracked_screen_15min.mp4 | 12.3s version with on-screen text only, no voice (for pairing with customer review audio). |
 | overlay.html / render_overlay.py | Text overlays (hook, ~15 min* + fine print, William F. review, free protector). |
-| vo_male.mp3 / vo_female.mp3 | Raw voiceover. Script: "Cracked screen? Don't buy a new phone. / Most iPhone screens are fixed in about fifteen minutes, right here in Whitehall. / Plus, a free screen protector with every repair. / Call 380-271-8085. Or just walk in." |
+(The ad01 voiceover versions were removed: the script said 8885 instead of 8085.)
+
+## Ad 02 — energetic "Bring it to VIP Wireless" (ads/ad02/, 2026-12-23)
+| File | What it is |
+|---|---|
+| vip_ad02_vip_wireless_15min_male.mp4 | 18.1s finished ad, energetic male AI voice (ElevenLabs v4 Turbo "Brooks"), upbeat music (ElevenLabs Music), sound effects, kinetic text. |
+| vip_ad02_vip_wireless_15min_female.mp4 | 17.7s, same ad with energetic female voice ("Maya"). |
+| overlay.html / render_overlay.py / build.sh | Animated text layer (times passed in the URL hash) and the build script: `./build.sh <male|female> l1b l2 l3 l3b l4 l5 n1 n2 n3 T`. |
+| vo_male.mp3 / vo_female.mp3 / music19.mp3 | Raw voice and music. |
+
+Script: "Cracked screen? Don't buy a new phone! / Bring it to VIP Wireless in Whitehall! / Most iPhone screens are fixed in about fifteen minutes, while you wait! / And every repair gets a FREE screen protector! / VIP Wireless! Call three, eight, zero… two, seven, one… eight, zero, eight, five!"

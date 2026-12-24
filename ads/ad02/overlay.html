@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;background:transparent;color:#fff}
+.a{position:absolute;opacity:0;animation-fill-mode:both;animation-timing-function:ease-out}
+.logo{left:350px;top:110px;height:96px;width:380px;background:#0a0a0b;border-radius:48px;display:flex;align-items:center;justify-content:center;padding:0 32px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.logo img,.bigl img,.endl img{width:100%;mix-blend-mode:lighten}
+.c{left:60px;right:100px;text-align:center}
+.slam{font-size:150px;font-weight:900;letter-spacing:-.045em;line-height:.92;text-shadow:0 8px 34px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.7)}
+.red{color:#ff2a3c}
+.stk{display:inline-block;background:#d71928;font-size:62px;font-weight:900;padding:16px 34px;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.5);transform:rotate(-3deg)}
+.chip{display:inline-block;background:#fff;color:#111;font-size:48px;font-weight:900;padding:14px 32px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.bigl{left:140px;width:800px;height:200px;background:#0a0a0b;border-radius:100px;display:flex;align-items:center;justify-content:center;padding:0 60px;box-shadow:0 0 0 6px #d71928,0 20px 60px rgba(0,0,0,.6)}
+.ring{left:340px;width:400px;height:400px}
+.ring svg{width:400px;height:400px;transform:rotate(-90deg)}
+.timer{font-size:84px;font-weight:900;letter-spacing:-.03em;text-shadow:0 4px 16px rgba(0,0,0,.8)}
+.fine{left:70px;right:110px;top:1400px;text-align:center;font-size:30px;line-height:1.35;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.95)}
+.free{left:0;right:0;text-align:center}
+.free b{display:inline-block;font-size:230px;font-weight:900;letter-spacing:-.05em;color:#fff;background:#d71928;padding:0 50px 10px;border-radius:40px;box-shadow:0 0 0 8px #fff,0 30px 80px rgba(0,0,0,.6)}
+.endbg{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 45%,#3a0a10 0%,#0a0a0b 60%)}
+.endl{left:240px;top:470px;width:600px;height:150px;background:#000;border-radius:75px;display:flex;align-items:center;justify-content:center;padding:0 46px;box-shadow:0 0 0 4px #d71928}
+.num{top:820px;font-size:190px;font-weight:900;letter-spacing:-.05em;line-height:1}
+@keyframes in{0%{opacity:0;transform:scale(2.2)}55%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:none}}
+@keyframes up{0%{opacity:0;transform:translateY(60px)}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-8deg)}70%{opacity:1;transform:scale(1.12) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes out{to{opacity:0;transform:scale(.9)}}
+@keyframes shake{0%,100%{translate:0 0}25%{translate:-10px 4px}50%{translate:10px -4px}75%{translate:-6px 2px}}
+@keyframes show{to{opacity:1}}
+@keyframes dash{from{stroke-dashoffset:0}to{stroke-dashoffset:1131}}
+@keyframes pulse{to{transform:scale(1.07)}}
+</style></head><body>
+<div id="root"></div>
+<script>
+const P=Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+const t=k=>parseFloat(P[k]);
+const L1b=t('l1b'),L2=t('l2'),L3=t('l3'),L3b=t('l3b'),L4=t('l4'),L5=t('l5'),N1=t('n1'),N2=t('n2'),N3=t('n3'),T=t('T');
+const E=(cls,html,anim,style='')=>`<div class="a ${cls}" style="animation:${anim};${style}">${html}</div>`;
+let h='';
+// persistent small logo until L2, then again L3..L5
+h+=E('logo','<img src="../../_kit/brand/logo_pill.jpg">',`up .3s 0s both, out .2s ${L2-0.2}s forwards`);
+h+=E('logo','<img src="../../_kit/brand/logo_pill.jpg">',`up .3s ${L3}s both, out .2s ${L5-0.1}s forwards`);
+// L1
+h+=E('c',`<div class="slam">CRACKED<br><span class="red">SCREEN?</span></div>`,`in .35s .05s both, out .2s ${L2-0.15}s forwards`,'top:300px');
+h+=E('c',`<span class="stk">Don't buy a new phone! 🙅</span>`,`pop .3s ${L1b}s both, shake .25s ${L1b+0.3}s 2, out .2s ${L2-0.15}s forwards`,'top:640px');
+// L2 VIP Wireless
+h+=E('bigl','<img src="../../_kit/brand/logo_pill.jpg">',`in .4s ${L2}s both, out .2s ${L3-0.15}s forwards`,'top:330px');
+h+=E('c',`<span class="chip">📍 Whitehall · Columbus</span>`,`up .3s ${L2+0.9}s both, out .2s ${L3-0.15}s forwards`,'top:600px');
+// L3 timer
+h+=E('ring',`<svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" stroke="rgba(0,0,0,.55)" stroke-width="26" fill="rgba(0,0,0,.35)"/><circle cx="200" cy="200" r="180" stroke="#ff2a3c" stroke-width="26" fill="none" stroke-linecap="round" stroke-dasharray="1131" style="animation:dash ${L4-L3-0.3}s linear ${L3+0.2}s both"/></svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div class="timer" id="tm">15:00</div></div>`,`pop .35s ${L3}s both, out .2s ${L4-0.15}s forwards`,'top:250px');
+h+=E('c',`<div class="slam" style="font-size:132px">~15 MIN<span class="red">*</span></div>`,`in .35s ${L3+0.25}s both, out .2s ${L4-0.15}s forwards`,'top:690px');
+h+=E('c',`<span class="stk" style="transform:rotate(2deg)">While you wait ⏱️</span>`,`pop .3s ${L3b}s both, out .2s ${L4-0.15}s forwards`,'top:860px');
+h+=E('fine','*Most iPhone screens and batteries. Back glass and other repairs may take longer and depend on parts availability.',`show .2s ${L3+0.25}s both, out .2s ${L4-0.15}s forwards`);
+// L4 FREE
+h+=E('free',`<b>FREE</b>`,`pop .4s ${L4+0.75}s both, out .2s ${L5-0.15}s forwards`,'top:280px');
+h+=E('c',`<div class="slam" style="font-size:86px;line-height:1.02">screen protector<br>with every repair 🎁</div>`,`up .3s ${L4+1.1}s both, out .2s ${L5-0.15}s forwards`,'top:620px');
+h+=E('c',`<span class="chip">⭐ 4.9 on Google</span>`,`pop .3s ${L4+1.7}s both, out .2s ${L5-0.15}s forwards`,'top:870px');
+// L5 end card
+h+=E('endbg','',`show .15s ${L5}s both`);
+h+=E('endl','<img src="../../_kit/brand/logo_pill.jpg">',`in .4s ${L5}s both`);
+h+=E('c',`<div style="font-size:70px;font-weight:900;letter-spacing:-.02em">📞 Call or walk in</div>`,`up .3s ${N1-0.25}s both`,'top:690px');
+h+=`<div style="position:absolute;left:0;right:0;top:830px;display:flex;justify-content:center;align-items:baseline;font-size:136px;font-weight:900;letter-spacing:-.04em;line-height:1;text-shadow:0 6px 24px rgba(0,0,0,.6)">`
+ +`<span class="a" style="position:relative;animation:in .3s ${N1}s both">380</span>`
+ +`<span class="a" style="position:relative;animation:in .3s ${N2}s both">-271</span>`
+ +`<span class="a red" style="position:relative;animation:in .3s ${N3}s both, pulse .5s ${N3+0.5}s ease-in-out infinite alternate">-8085</span></div>`;
+h+=E('c',`<div style="font-size:44px;line-height:1.5;color:#ddd;font-weight:500">4257 E Main St, Whitehall<br>iPhone &amp; Android repair · Columbus</div>`,`up .3s ${N3+0.4}s both`,'top:1080px');
+document.getElementById('root').innerHTML=h;
+// timer text driven by an animation we can sample
+const tm=document.getElementById('tm');
+const drv=document.createElement('div');drv.style.cssText=`position:absolute;width:0;height:0;animation:show ${L4-L3-0.3}s linear ${L3+0.2}s both`;document.body.appendChild(drv);
+window.__tick=()=>{const a=drv.getAnimations()[0];const ct=a.currentTime/1000;const p=Math.min(1,Math.max(0,(ct-(L3+0.2))/(L4-L3-0.3)));const s=Math.round(900*(1-p));tm.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+</script></body></html>
