@@ -1,0 +1,98 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px}
+body{background:#f7f5f2;font-family:Inter,sans-serif;color:#141416;overflow:hidden;position:relative}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.07) 2px,transparent 2.5px);background-size:36px 36px}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(215,25,40,.13) 0%,rgba(215,25,40,0) 65%);left:-320px;top:260px}
+.cf{position:absolute;border-radius:3px}
+.logo{position:absolute;left:56px;top:50px;height:124px;overflow:hidden;width:456px;background:#0a0a0b;border-radius:62px;box-shadow:0 12px 30px rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center;padding:0 36px}
+.logo img{mix-blend-mode:lighten;width:100%;height:auto;display:block}
+.tag{position:absolute;right:64px;top:92px;font-size:22px;font-weight:600;letter-spacing:.14em;color:#6e6e76;text-transform:uppercase}
+.head{position:absolute;left:64px;top:214px;width:560px}
+.kicker{display:inline-block;background:#141416;color:#fff;font-weight:800;font-size:24px;letter-spacing:.12em;padding:10px 18px;border-radius:6px;text-transform:uppercase}
+.kicker b{color:#ff4d5a}
+h1{font-size:104px;line-height:.94;font-weight:900;letter-spacing:-.04em;margin-top:24px}
+h1 span{color:#d71928}
+.sub{font-size:29px;line-height:1.3;color:#4a4a52;margin-top:22px;font-weight:500;width:520px}
+.sub b{color:#141416}
+/* resolution note */
+.note{position:absolute;right:58px;top:214px;width:420px;background:#fffdf4;border-radius:8px;padding:30px 30px 26px 30px;box-shadow:0 24px 50px rgba(0,0,0,.18);transform:rotate(3deg);background-image:repeating-linear-gradient(#fffdf4 0 51px,#e6e1d3 51px 53px);background-position:0 18px}
+.note:before{content:"";position:absolute;left:150px;top:-18px;width:100px;height:36px;background:rgba(215,25,40,.75);transform:rotate(-4deg);border-radius:3px}
+.note h3{white-space:nowrap;font-size:28px;font-weight:900;letter-spacing:-.01em;margin-bottom:12px}
+.note h3 span{color:#d71928}
+.note li{list-style:none;font-size:27px;font-weight:600;line-height:53px;color:#7a7a82;display:flex;gap:14px;align-items:center;white-space:nowrap}
+.note li s{text-decoration-thickness:3px;text-decoration-color:#9a9aa2}
+.note li i{font-style:normal;width:34px;height:34px;border:3px solid #b8b8bf;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.note li.yes{color:#141416;font-weight:900}
+.note li.yes i{background:#d71928;border-color:#d71928;color:#fff}
+.note li.yes em{font-style:normal;background:linear-gradient(transparent 55%,rgba(215,25,40,.25) 55%)}
+/* polaroid */
+.pol{position:absolute;background:#fff;padding:12px 12px 50px;box-shadow:0 24px 50px rgba(0,0,0,.22)}
+.pol img{width:100%;display:block;object-fit:cover}
+.pol span{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#111;font-size:22px;font-weight:800}
+.p1{right:96px;top:548px;width:340px;transform:rotate(-5deg)}
+.p1 img{height:220px;object-position:50% 45%}
+.stk{position:absolute;right:48px;top:604px;background:#d71928;color:#fff;font-weight:900;font-size:26px;padding:12px 22px;border-radius:40px;transform:rotate(8deg);box-shadow:0 10px 24px rgba(215,25,40,.35);z-index:4}
+.chip{position:absolute;left:64px;top:710px;display:flex;align-items:center;gap:14px;background:#fff;border:2px solid rgba(0,0,0,.07);border-radius:60px;padding:14px 26px;box-shadow:0 8px 24px rgba(0,0,0,.06);font-size:27px;font-weight:800}
+.chip i{font-style:normal;color:#d71928}
+.cards{position:absolute;left:64px;right:64px;top:850px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.card{background:#fff;border:2px solid rgba(0,0,0,.07);border-radius:22px;padding:22px 20px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+.card .ic{width:58px;height:58px;border-radius:16px;background:#d71928;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:12px}
+.card p{font-size:28px;font-weight:800;line-height:1.1}
+.card p small{display:block;font-size:20px;font-weight:600;color:#5c5c64;margin-top:8px;line-height:1.25}
+.card.dark{background:#141416;color:#fff}
+.card.dark p small{color:#c9c9cf}
+.strip{position:absolute;left:64px;right:64px;top:1096px;text-align:center;white-space:nowrap;background:#fff;border:2px dashed rgba(215,25,40,.45);border-radius:18px;padding:15px 12px;font-size:23px;font-weight:700;color:#3a3a40}
+.strip b{color:#d71928;font-weight:900}
+.foot{position:absolute;left:64px;right:64px;bottom:52px;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid rgba(0,0,0,.1);padding-top:22px}
+.foot .tel{font-size:54px;font-weight:900;letter-spacing:-.01em}
+.foot .addr{font-size:23px;color:#5c5c64;margin-top:6px;font-weight:500}
+.foot .walk{text-align:right;font-size:23px;font-weight:700;color:#d71928;letter-spacing:.08em;text-transform:uppercase;line-height:1.5}
+</style></head>
+<body>
+<div class="dots"></div><div class="glow"></div>
+<div class="cf" style="left:560px;top:190px;width:14px;height:28px;background:#d71928;transform:rotate(30deg)"></div>
+<div class="cf" style="left:640px;top:150px;width:12px;height:12px;background:#e0b23a;border-radius:50%"></div>
+<div class="cf" style="left:600px;top:470px;width:12px;height:24px;background:#141416;transform:rotate(-25deg)"></div>
+<div class="cf" style="left:590px;top:760px;width:14px;height:14px;background:#d71928;border-radius:50%"></div>
+<div class="cf" style="left:980px;top:180px;width:12px;height:26px;background:#e0b23a;transform:rotate(-35deg)"></div>
+<div class="cf" style="left:40px;top:690px;width:12px;height:24px;background:#e0b23a;transform:rotate(20deg)"></div>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+<div class="tag">Whitehall · Columbus</div>
+
+<div class="head">
+  <div class="kicker">Hello, <b>2027</b> 🎉</div>
+  <h1>New year.<br>New <span>phone.</span></h1>
+  <p class="sub"><b>iPhones & Androids</b>, new & used, right here on E Main St.</p>
+</div>
+
+<div class="note">
+  <h3>My <span>2027</span> resolutions ✍️</h3>
+  <ul>
+    <li><i></i><s>Gym every day</s></li>
+    <li><i></i><s>Wake up at 6 AM</s></li>
+    <li><i></i><s>Drink more water</s></li>
+    <li class="yes"><i>✓</i><em>Upgrade my phone</em></li>
+  </ul>
+</div>
+
+<div class="pol p1"><img src="../../_kit/photos/photo_06_new_iphones_in_box.jpg"><span>Fresh in the box 📦</span></div>
+<div class="stk">Easiest one ✨</div>
+
+<div class="chip">📞 <span>Call to check <i>today's stock</i></span></div>
+
+<div class="cards">
+  <div class="card"><div class="ic">📱</div><p>Shop new & used<small>iPhones, Samsung, Motorola & more</small></p></div>
+  <div class="card"><div class="ic">🗓️</div><p>Pay over time<small>Lease-to-own options with Acima</small></p></div>
+  <div class="card dark"><div class="ic">💵</div><p>Sell the old one<small>We buy phones. Bring it in for a quote</small></p></div>
+</div>
+
+<div class="strip">🎁 Or get a <b>FREE phone</b>: new activation + 3 months paid in advance</div>
+
+<div class="foot">
+  <div><div class="tel">380-271-8085</div><div class="addr">4257 E Main St, Columbus (Whitehall) · Open daily 10:30–8</div></div>
+  <div class="walk">Call, text<br>or walk in</div>
+</div>
+</body></html>
