@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* HOLIDAY look — We buy phones: the old-phone drawer 2026-12-29 */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fffdf7}
+body{background:linear-gradient(175deg,#03120d 0%,#07301f 55%,#0d4a30 78%,#7a0f18 100%)}
+.sky{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.14),transparent 60%);animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.12)}}
+.lights{position:absolute;left:0;right:0;top:250px;height:90px;z-index:2}
+.lights svg{overflow:visible;width:100%;height:100%}
+.bulb{animation:blink 1s steps(1) infinite}
+.bulb:nth-child(odd){animation-delay:.5s}
+@keyframes blink{50%{opacity:.35}}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:1}
+.flake{position:absolute;top:-120px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),2100px)}}
+.logo{position:absolute;left:330px;top:110px;height:116px;width:420px;overflow:hidden;background:#0a0a0b;border-radius:58px;box-shadow:0 14px 34px rgba(0,0,0,.35);z-index:5;display:flex;align-items:center;justify-content:center;padding:0 36px}
+.logo img{mix-blend-mode:lighten;width:100%;height:auto;display:block}
+.scene{position:absolute;left:80px;right:80px;top:300px;bottom:330px;display:flex;flex-direction:column;justify-content:center;opacity:0;z-index:3}
+@keyframes popin{0%{opacity:0;transform:scale(.6) rotate(-6deg)}10%{opacity:1;transform:scale(1.04) rotate(1deg)}16%{transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.1)}}
+@keyframes slidein{0%{opacity:0;transform:translateX(700px)}10%{opacity:1;transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-700px)}}
+@keyframes dropin{0%{opacity:0;transform:translateY(-500px)}9%{opacity:1;transform:translateY(20px)}14%{transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(60px)}}
+@keyframes inhold{0%{opacity:0;transform:scale(.9)}12%{opacity:1;transform:none}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;scale:.3}70%{opacity:1;scale:1.15}100%{opacity:1;scale:1}}
+.s1{animation:popin 3.2s .05s both}
+.s2{animation:slidein 3s 3.25s both}
+.s3{animation:dropin 3.1s 6.25s both}
+.s4{animation:inhold 3.1s 9.35s both}
+.tag{display:inline-block;align-self:center;background:#d71928;color:#fff;font-weight:800;font-size:36px;letter-spacing:.1em;padding:12px 24px;border-radius:10px;text-transform:uppercase;margin-bottom:26px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.big{font-size:104px;font-weight:900;line-height:.98;letter-spacing:-.035em;text-align:center;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.gold{color:#f5c542}
+
+
+
+
+/* scene 1: drawer */
+.drawer{position:relative;align-self:center;margin-top:70px;width:820px;height:520px}
+.cab{position:absolute;inset:0;background:linear-gradient(#5a3a22,#3f2816);border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.slot{position:absolute;left:40px;right:40px;top:40px;height:200px;background:#1b110a;border-radius:12px}
+.dr{position:absolute;left:30px;right:30px;top:40px;height:420px;animation:open 1s 1.0s cubic-bezier(.25,1.3,.5,1) both;z-index:2}
+@keyframes reveal{0%{clip-path:inset(100% 0 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes open{0%{transform:translateY(0) scale(1)}100%{transform:translateY(170px) scale(1.06)}}
+.tray{position:absolute;left:0;right:0;top:0;height:250px;animation:reveal 1s 1.0s cubic-bezier(.25,1.3,.5,1) both;background:linear-gradient(#2a1a0e,#3a2414);border-radius:14px 14px 0 0;overflow:hidden}
+.front{position:absolute;left:-10px;right:-10px;top:230px;height:170px;background:linear-gradient(#8a5a33,#6b4325);border-radius:16px;box-shadow:0 18px 30px rgba(0,0,0,.45)}
+.front:after{content:"";position:absolute;left:310px;width:200px;top:66px;height:30px;border-radius:15px;background:#d9b45a;box-shadow:0 4px 0 #8c6a24}
+.op{position:absolute;width:120px;height:210px;border-radius:22px;background:#151518;box-shadow:inset 0 0 0 7px #3a3a40;top:30px}
+.op i{position:absolute;inset:12px;border-radius:12px;background:#22262b;display:block}
+.op.cr i{background:linear-gradient(135deg,transparent 46%,#9aa 47%,transparent 49%),linear-gradient(60deg,transparent 52%,#9aa 53%,transparent 55%),#22262b}
+.o1{left:40px;transform:rotate(-14deg)}.o2{left:190px;transform:rotate(8deg);top:50px}.o3{left:350px;transform:rotate(-4deg)}.o4{left:500px;transform:rotate(16deg);top:46px;background:#e9e9ee;box-shadow:inset 0 0 0 7px #c9c9d0}
+.cable{position:absolute;left:560px;top:120px;width:140px;height:110px;border:8px solid #f2f2f2;border-radius:50%;border-left-color:transparent;transform:rotate(30deg)}
+.dust{position:absolute;font-size:64px;opacity:0;z-index:4}
+.d1{left:60px;top:250px;animation:pop .3s 2.1s both}.d2{right:40px;top:230px;animation:pop .3s 2.3s both}
+.label{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%) rotate(-4deg);background:#fffdf7;color:#06281a;font-weight:900;font-size:44px;padding:16px 30px;border-radius:14px;white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.4);opacity:0;animation:pop .35s 2.4s both;z-index:5}
+.label b{color:#d71928}
+/* scene 2 */
+.h2{font-size:104px;font-weight:900;letter-spacing:-.04em;text-align:center;line-height:1;text-shadow:0 8px 30px rgba(0,0,0,.35);margin-bottom:24px}
+.card{display:flex;align-items:center;gap:28px;margin-top:22px;background:rgba(6,16,12,.78);border:4px solid rgba(245,197,66,.8);border-radius:30px;padding:30px 32px;font-size:56px;font-weight:800;line-height:1.12;opacity:0}
+.card .n{flex:none;width:96px;height:96px;border-radius:50%;background:#d71928;color:#fff;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:900}
+.card b{color:#f5c542}.card small{display:block;font-size:36px;font-weight:600;color:#cfe3d6;margin-top:8px}
+.c1{animation:pop .4s 3.7s both}.c2{animation:pop .4s 4.3s both}.c3{animation:pop .4s 4.9s both}
+.chip{align-self:center;margin-top:34px;background:#fffdf7;color:#06281a;font-size:42px;font-weight:900;padding:18px 34px;border-radius:999px;opacity:0;animation:pop .4s 5.4s both;white-space:nowrap}
+.chip b{color:#d71928}
+/* scene 3 */
+.swap{display:flex;align-items:center;justify-content:center;gap:30px;margin:30px 0 10px}
+.cash{font-size:170px;opacity:0;animation:pop .45s 6.7s both}
+.arrow{font-size:110px;font-weight:900;color:#f5c542;opacity:0;animation:pop .3s 7.0s both}
+.np{width:190px;height:330px;border-radius:40px;background:#0a0a0b;box-shadow:inset 0 0 0 8px #2a2a2e,0 0 70px rgba(245,197,66,.6);opacity:0;animation:pop .45s 7.3s both;position:relative}
+.np i{position:absolute;inset:12px;border-radius:28px;background:linear-gradient(160deg,#f5c542,#d71928 60%,#0d4a30)}
+.line{text-align:center;font-size:50px;font-weight:800;line-height:1.25;margin-top:26px;opacity:0;animation:pop .4s 7.8s both}
+.line b{color:#f5c542}
+.acima{margin-top:26px;background:#fffdf7;color:#06281a;border-radius:30px;padding:24px 30px;text-align:center;font-size:44px;font-weight:900;line-height:1.2;opacity:0;animation:pop .4s 8.3s both}
+.acima b{color:#d71928}
+/* scene 4 */
+.cta{font-size:100px;font-weight:900;line-height:1.02;text-align:center;letter-spacing:-.035em}
+.phone{margin-top:50px;text-align:center;font-size:124px;font-weight:900;letter-spacing:-.04em;color:#fff;animation:pulsen .8s 10.2s ease-in-out infinite alternate}
+@keyframes pulsen{to{transform:scale(1.06);color:#f5c542}}
+.info{text-align:center;margin-top:36px;font-size:44px;line-height:1.5;color:#e6f2ea;font-weight:500}
+.walk{text-align:center;margin-top:24px;font-size:36px;font-weight:800;color:#f5c542;letter-spacing:.12em;text-transform:uppercase}
+.gift{align-self:center;white-space:nowrap;margin-top:44px;background:#fffdf7;color:#06281a;font-size:40px;font-weight:900;padding:18px 34px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.gift b{color:#d71928}
+.bar{position:absolute;left:0;bottom:0;height:12px;background:#f5c542;animation:bar 12.4s linear forwards;z-index:6}
+@keyframes bar{from{width:0}to{width:100%}}
+</style></head><body>
+<div class="sky"></div>
+<div class="fx" id="fx"></div>
+<div class="lights"><svg viewBox="0 0 1080 90" id="lights"></svg></div>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+
+<div class="scene s1">
+  <div class="tag">Got a new phone? 📱</div>
+  <div class="big">Where's the<br><span class="gold">old one? 👀</span></div>
+  <div class="drawer"><div class="cab"></div><div class="slot"></div>
+    <div class="dr"><div class="tray"><div class="op o1 cr"><i></i></div><div class="op o2"><i></i></div><div class="op o3 cr"><i></i></div><div class="op o4"><i></i></div><div class="cable"></div></div><div class="front"></div></div>
+    <span class="dust d1">🕸️</span><span class="dust d2">💤</span>
+    <div class="label">The junk drawer. <b>Again.</b></div>
+  </div>
+</div>
+<div class="scene s2">
+  <div class="h2">Turn it into<br><span class="gold">cash 💵</span></div>
+  <div class="card c1"><span class="n">1</span><div><b>Call</b> or walk in<small>380-271-8085 · Whitehall</small></div></div>
+  <div class="card c2"><span class="n">2</span><div>We <b>check it out</b><small>iPhones &amp; Androids</small></div></div>
+  <div class="card c3"><span class="n">3</span><div>Get your <b>quote</b><small>Right there in the shop</small></div></div>
+  <div class="chip">We buy phones · <b>Columbus</b></div>
+</div>
+<div class="scene s3">
+  <div class="h2">Need a new<br><span class="gold">one instead?</span></div>
+  <div class="swap"><span class="cash">💵</span><span class="arrow">→</span><div class="np"><i></i></div></div>
+  <div class="line">iPhones &amp; Androids, <b>new &amp; used</b><br>Call to check today's stock</div>
+  <div class="acima">Lease-to-own options with <b>Acima</b></div>
+</div>
+<div class="scene s4">
+  <div class="cta">Bring it in<br><span class="gold">for a quote 💵</span></div>
+  <div class="phone">380-271-8085</div>
+  <div class="info">Call or walk in · 4257 E Main St, Whitehall</div>
+  <div class="walk">We buy phones · Columbus</div>
+  <div class="gift">Clear the drawer. <b>Get the cash.</b></div>
+</div>
+<div class="bar"></div>
+<script>
+const fx=document.getElementById('fx');
+for(let i=0;i<26;i++){const d=document.createElement('div');d.className='flake';
+ const x=(i*137)%1080,dur=6+(i%5),del=-((i*1.7)%dur),s=10+(i*7)%22;
+ d.style.cssText=`left:${x}px;width:${s}px;height:${s}px;--dx:${(i%2?1:-1)*(60+(i*31)%120)}px;animation-duration:${dur}s;animation-delay:${del}s;opacity:${.45+(i%4)*.12}`;fx.appendChild(d);}
+const L=document.getElementById('lights');const cols=['#d71928','#f5c542','#2ecc71','#ffffff'];
+let s='<path d="M0 20 Q270 80 540 20 Q810 80 1080 20" stroke="#0a1a12" stroke-width="4" fill="none"/>';
+for(let i=0;i<17;i++){const x=30+i*63;const t=(x%540)/540;const y=20+60*4*t*(1-t);s+=`<circle class="bulb" cx="${x}" cy="${y+16}" r="13" fill="${cols[i%4]}" style="filter:drop-shadow(0 0 10px ${cols[i%4]})"/>`;}
+L.innerHTML=s;
+</script>
+</body></html>
