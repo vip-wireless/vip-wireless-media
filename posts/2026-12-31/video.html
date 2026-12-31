@@ -1,0 +1,146 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* HOLIDAY look (NYE gold) — 15-minute screen fix x New Year's Eve, 2026-12-31 */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fffdf7}
+body{background:linear-gradient(175deg,#03120d 0%,#07301f 55%,#0d4a30 78%,#7a0f18 100%)}
+.sky{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(255,230,160,.16),transparent 60%);animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.12)}}
+.lights{position:absolute;left:0;right:0;top:250px;height:90px;z-index:2}
+.lights svg{overflow:visible;width:100%;height:100%}
+.bulb{animation:blink 1s steps(1) infinite}
+.bulb:nth-child(odd){animation-delay:.5s}
+@keyframes blink{50%{opacity:.35}}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:1}
+.flake{position:absolute;top:-120px;border-radius:50%;background:#fff;animation:fall linear infinite}
+.conf{position:absolute;top:-80px;width:16px;height:30px;border-radius:4px;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),2100px) rotate(720deg)}}
+/* fireworks */
+.fw{position:absolute;width:0;height:0;z-index:1}
+.fw i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;opacity:0;animation:burst 1.6s ease-out infinite}
+@keyframes burst{0%{opacity:1;transform:rotate(var(--a)) translateX(0) scale(1)}70%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) scale(.4)}}
+.logo{position:absolute;left:330px;top:110px;height:116px;width:420px;overflow:hidden;background:#0a0a0b;border-radius:58px;box-shadow:0 14px 34px rgba(0,0,0,.35);z-index:5;display:flex;align-items:center;justify-content:center;padding:0 36px}
+.logo img{mix-blend-mode:lighten;width:100%;height:auto;display:block}
+.scene{position:absolute;left:80px;right:80px;top:300px;bottom:330px;display:flex;flex-direction:column;justify-content:center;opacity:0;z-index:3}
+@keyframes popin{0%{opacity:0;transform:scale(.6) rotate(-6deg)}10%{opacity:1;transform:scale(1.04) rotate(1deg)}16%{transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.1)}}
+@keyframes slidein{0%{opacity:0;transform:translateX(700px)}10%{opacity:1;transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-700px)}}
+@keyframes dropin{0%{opacity:0;transform:translateY(-500px)}9%{opacity:1;transform:translateY(20px)}14%{transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(60px)}}
+@keyframes inhold{0%{opacity:0;transform:scale(.9)}12%{opacity:1;transform:none}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;scale:.3}70%{opacity:1;scale:1.15}100%{opacity:1;scale:1}}
+.s1{animation:popin 3.3s .05s both}
+.s2{animation:slidein 3s 3.35s both}
+.s3{animation:dropin 3.1s 6.35s both}
+.s4{animation:inhold 2.95s 9.45s both}
+.big{font-size:90px;font-weight:900;line-height:.98;letter-spacing:-.035em;text-align:center;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.gold{color:#f5c542}
+/* scene 1: countdown on phone, then it drops and cracks */
+.ph{position:relative;align-self:center;margin-top:40px;width:380px;height:560px;border-radius:64px;background:#0a0a0b;box-shadow:inset 0 0 0 10px #2a2a2e,0 30px 60px rgba(0,0,0,.5);animation:drop .45s 1.75s cubic-bezier(.5,0,1,.6) both, shake .07s 2.2s linear 6 alternate}
+@keyframes drop{0%{transform:none}60%{transform:translateY(120px) rotate(14deg)}100%{transform:translateY(60px) rotate(6deg)}}
+@keyframes shake{from{translate:-10px 0}to{translate:10px 0}}
+.scr{position:absolute;inset:24px;border-radius:46px;background:linear-gradient(180deg,#2a1a4a,#0a3a2a);overflow:hidden}
+.st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;animation:show .5s steps(1) both}
+@keyframes show{0%,99%{opacity:1}100%{opacity:0}}
+.st .t{font-size:200px;font-weight:900;letter-spacing:-.04em;color:#f5c542;text-shadow:0 0 40px rgba(245,197,66,.6)}
+.st .l{font-size:40px;font-weight:700;color:#fff;margin-top:6px}
+.crack{position:absolute;inset:0;opacity:0;animation:inh .01s 2.2s both}
+.crack path{stroke:#fff;stroke-width:5;fill:none;stroke-dasharray:900;stroke-dashoffset:900;animation:draw .35s 2.2s ease-out forwards;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes inh{to{opacity:1}}
+.uh{align-self:center;margin-top:60px;background:#d71928;color:#fff;font-size:62px;font-weight:900;padding:16px 34px;border-radius:18px;opacity:0;animation:pop .35s 2.35s both;box-shadow:0 14px 34px rgba(0,0,0,.4);white-space:nowrap}
+/* scene 2: resolutions */
+.h2{font-size:100px;font-weight:900;letter-spacing:-.04em;text-align:center;line-height:1;text-shadow:0 8px 30px rgba(0,0,0,.35);margin-bottom:26px}
+.note{background:#fffdf7;color:#14231b;border-radius:26px;padding:38px 44px;box-shadow:0 24px 60px rgba(0,0,0,.4);transform:rotate(-2deg);margin-top:20px}
+.note .nt{font-size:44px;font-weight:900;color:#d71928;margin-bottom:14px}
+.ln{display:table;font-size:54px;font-weight:800;line-height:1.5;position:relative;opacity:0}
+.ln.x::after{content:"";position:absolute;left:0;top:52%;height:7px;background:#d71928;border-radius:4px;width:0;animation:strike .3s forwards}
+@keyframes strike{to{width:100%}}
+.l1{animation:pop .3s 3.95s both}.l1::after{animation-delay:4.35s!important}
+.l2{animation:pop .3s 4.45s both}.l2::after{animation-delay:4.85s!important}
+.l3{animation:pop .35s 5.05s both;color:#0d7a3e}
+.l3 b{background:#f5c542;padding:0 10px;border-radius:8px;color:#14231b}
+/* scene 3: proof */
+.pol{position:relative;align-self:center;background:#fffdf7;padding:22px 22px 90px;border-radius:10px;box-shadow:0 26px 60px rgba(0,0,0,.45);transform:rotate(2deg);margin-top:20px}
+.pol .p2{width:500px;height:480px;background:url(../../_kit/photos/photo_03_before_after_cracked_iphone.jpg) no-repeat;background-size:112%;animation:pan 3.1s 6.35s ease-in-out both}
+@keyframes pan{from{background-position:0% 30%}to{background-position:100% 25%}}
+.pol .cap{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#06281a;font-size:44px;font-weight:900}
+.stk{position:absolute;font-size:38px;font-weight:900;padding:10px 20px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0}
+.sk1{left:-20px;top:40px;background:#1b1b1d;color:#fff;transform:rotate(-8deg);animation:pop .3s 6.9s both}
+.sk2{right:-24px;top:80px;background:#f5c542;color:#14231b;transform:rotate(7deg);animation:pop .3s 7.2s both}
+.timer{align-self:center;margin-top:34px;background:#d71928;color:#fff;font-size:64px;font-weight:900;padding:14px 36px;border-radius:20px;opacity:0;animation:pop .35s 7.5s both;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.rev{margin-top:28px;background:rgba(6,16,12,.78);border:4px solid rgba(245,197,66,.8);border-radius:26px;padding:22px 30px;font-size:42px;font-weight:800;line-height:1.25;opacity:0;animation:pop .35s 7.9s both;text-align:center}
+.rev .stars{color:#f5c542;letter-spacing:.08em}
+.fine{margin-top:22px;font-size:30px;line-height:1.35;font-weight:600;text-align:center;color:#e6f2ea}
+/* scene 4 */
+.cta{font-size:104px;font-weight:900;line-height:1.02;text-align:center;letter-spacing:-.035em}
+.phone{margin-top:50px;text-align:center;font-size:124px;font-weight:900;letter-spacing:-.04em;color:#fff;animation:pulsen .8s 10.2s ease-in-out infinite alternate}
+@keyframes pulsen{to{transform:scale(1.06);color:#f5c542}}
+.info{text-align:center;margin-top:36px;font-size:44px;line-height:1.5;color:#e6f2ea;font-weight:500}
+.walk{text-align:center;margin-top:20px;font-size:36px;font-weight:800;color:#f5c542;letter-spacing:.12em;text-transform:uppercase}
+.gift{align-self:center;white-space:nowrap;margin-top:40px;background:#fffdf7;color:#06281a;font-size:38px;font-weight:900;padding:18px 34px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.gift b{color:#d71928}
+.hrs{text-align:center;margin-top:26px;font-size:34px;font-weight:700;color:#e6f2ea}
+.bar{position:absolute;left:0;bottom:0;height:12px;background:#f5c542;animation:bar 12.4s linear forwards;z-index:6}
+@keyframes bar{from{width:0}to{width:100%}}
+</style></head><body>
+<div class="sky"></div>
+<div class="fx" id="fx"></div>
+<div class="lights"><svg viewBox="0 0 1080 90" id="lights"></svg></div>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+
+<div class="scene s1">
+  <div class="big">11:59 PM <span class="gold">🎉</span><br>Phone up for<br>the countdown…</div>
+  <div class="ph"><div class="scr">
+    <div class="st" style="animation-delay:.05s;animation-duration:.55s"><div class="t">3</div><div class="l">Happy New…</div></div>
+    <div class="st" style="animation-delay:.6s;animation-duration:.55s"><div class="t">2</div><div class="l">Happy New…</div></div>
+    <div class="st" style="animation-delay:1.15s;animation-duration:1.05s;animation-fill-mode:both"><div class="t">1</div><div class="l">Happy New…</div></div>
+    <svg class="crack" viewBox="0 0 382 592" preserveAspectRatio="none"><path d="M250 210 L190 140 L150 40 M250 210 L330 160 L382 120 M250 210 L300 330 L280 460 L320 592 M250 210 L140 260 L40 240 L0 300 M250 210 L200 360 L120 430 L60 592 M190 140 L120 120 M300 330 L382 360 M140 260 L150 380"/></svg>
+  </div></div>
+  <div class="uh">…oops. 😬</div>
+</div>
+<div class="scene s2">
+  <div class="h2">New year.<br><span class="gold">Same cracked screen?</span></div>
+  <div class="note">
+    <div class="nt">My 2027 resolutions</div>
+    <div class="ln x l1" style="--w:330px">Go to the gym</div>
+    <div class="ln x l2" style="--w:410px">Drink more water</div>
+    <div class="ln l3">✓ <b>Fix my screen</b></div>
+  </div>
+</div>
+<div class="scene s3">
+  <div class="h2" style="font-size:86px;margin-bottom:6px">Fresh start in<br><span class="gold">~15 min*</span></div>
+  <div class="pol"><div class="p2"></div><div class="cap">Cracked → fixed ✨</div>
+    <div class="stk sk1">OLD SCREEN</div><div class="stk sk2">NEW YEAR</div></div>
+  <div class="rev"><span class="stars">★★★★★</span> “Fixed my phone in 15 minutes, love it”<br>Angela B. · Google review</div>
+  <div class="fine">*Most iPhone screens and batteries. Back glass and other repairs may take longer and depend on parts availability.</div>
+</div>
+<div class="scene s4">
+  <div class="cta">New year,<br><span class="gold">new screen 🎉</span></div>
+  <div class="phone">380-271-8085</div>
+  <div class="info">Call or walk in · 4257 E Main St, Whitehall</div>
+  <div class="walk">iPhone screen repair · Columbus</div>
+  <div class="gift">🎁 <b>FREE</b> screen protector with every repair</div>
+  <div class="hrs">Holiday hours? Call ahead</div>
+</div>
+<div class="bar"></div>
+<script>
+const fx=document.getElementById('fx');
+for(let i=0;i<18;i++){const d=document.createElement('div');d.className='flake';
+ const x=(i*137)%1080,dur=6+(i%5),del=-((i*1.7)%dur),s=8+(i*7)%16;
+ d.style.cssText=`left:${x}px;width:${s}px;height:${s}px;--dx:${(i%2?1:-1)*(60+(i*31)%120)}px;animation-duration:${dur}s;animation-delay:${del}s;opacity:${.35+(i%4)*.1}`;fx.appendChild(d);}
+const cc=['#f5c542','#d71928','#ffffff','#f5c542'];
+for(let i=0;i<22;i++){const d=document.createElement('div');d.className='conf';
+ const x=(i*211+40)%1080,dur=5+(i%4),del=-((i*1.3)%dur);
+ d.style.cssText=`left:${x}px;background:${cc[i%4]};--dx:${(i%2?1:-1)*(40+(i*23)%100)}px;animation-duration:${dur}s;animation-delay:${del}s;opacity:.85`;fx.appendChild(d);}
+// fireworks bursts (top corners + bottom area outside text)
+const spots=[[150,420,0],[930,470,.8],[180,1650,.4],[900,1600,1.2]];
+spots.forEach(([x,y,dl])=>{const f=document.createElement('div');f.className='fw';f.style.left=x+'px';f.style.top=y+'px';
+ for(let k=0;k<14;k++){const i=document.createElement('i');i.style.setProperty('--a',(k*360/14)+'deg');i.style.setProperty('--r',(110+(k%3)*30)+'px');
+  i.style.background=k%2?'#f5c542':'#ff4d5a';i.style.boxShadow='0 0 12px '+(k%2?'#f5c542':'#ff4d5a');i.style.animationDelay=dl+'s';f.appendChild(i);}
+ fx.appendChild(f);});
+const L=document.getElementById('lights');const cols=['#d71928','#f5c542','#2ecc71','#ffffff'];
+let s='<path d="M0 20 Q270 80 540 20 Q810 80 1080 20" stroke="#0a1a12" stroke-width="4" fill="none"/>';
+for(let i=0;i<17;i++){const x=30+i*63;const t=(x%540)/540;const y=20+60*4*t*(1-t);s+=`<circle class="bulb" cx="${x}" cy="${y+16}" r="13" fill="${cols[i%4]}" style="filter:drop-shadow(0 0 10px ${cols[i%4]})"/>`;}
+L.innerHTML=s;
+</script>
+</body></html>
