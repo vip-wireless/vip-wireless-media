@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px}
+body{background:#f7f5f2;font-family:Inter,sans-serif;color:#141416;overflow:hidden;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.045) 1px,transparent 1px);background-size:60px 60px}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(215,25,40,.14) 0%,rgba(215,25,40,0) 65%);right:-320px;top:60px}
+.logo{position:absolute;left:56px;top:50px;height:124px;overflow:hidden;width:456px;background:#0a0a0b;border-radius:62px;box-shadow:0 12px 30px rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center;padding:0 36px;z-index:3}
+.logo img{mix-blend-mode:lighten;width:100%;height:auto;display:block}
+.tag{position:absolute;right:64px;top:92px;font-size:22px;font-weight:600;letter-spacing:.14em;color:#6e6e76;text-transform:uppercase}
+.conf{position:absolute;inset:0;pointer-events:none}
+.head{position:absolute;left:64px;top:222px;width:520px;z-index:2}
+.kicker{display:inline-block;background:#d71928;color:#fff;font-weight:800;font-size:24px;letter-spacing:.12em;padding:10px 18px;border-radius:6px;text-transform:uppercase}
+h1{font-size:92px;line-height:.95;font-weight:900;letter-spacing:-.035em;margin-top:26px}
+h1 span{color:#d71928}
+.sub{font-size:30px;line-height:1.3;color:#4a4a52;margin-top:24px;font-weight:500;width:470px}
+.sub b{color:#141416}
+.ph{position:absolute;width:220px;height:450px;border-radius:42px;background:#141416;padding:11px;box-shadow:0 30px 60px rgba(0,0,0,.28)}
+.scr{width:100%;height:100%;border-radius:32px;position:relative;overflow:hidden;color:#fff;text-align:center}
+.isl{position:absolute;left:50%;top:13px;width:72px;height:21px;margin-left:-36px;background:#000;border-radius:12px;z-index:2}
+.old{right:300px;top:262px;transform:rotate(-8deg);z-index:1}
+.old .scr{background:linear-gradient(165deg,#5a5f6b 0%,#2e3038 100%)}
+.new{right:70px;top:236px;transform:rotate(6deg);z-index:2}
+.new .scr{background:linear-gradient(160deg,#2b3a67 0%,#6b3a7a 55%,#d71928 125%)}
+.yr{position:absolute;left:0;right:0;top:92px;font-weight:900;font-size:62px;letter-spacing:-.03em}
+.dt{position:absolute;left:0;right:0;top:66px;font-size:17px;font-weight:600;opacity:.85}
+.tm{position:absolute;left:0;right:0;top:168px;font-size:22px;font-weight:600;opacity:.8}
+.spark{position:absolute;left:0;right:0;top:230px;font-size:40px}
+.crack{position:absolute;inset:0;width:100%;height:100%}
+.stk{position:absolute;font-weight:900;font-size:26px;padding:10px 18px;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.2);z-index:5;letter-spacing:.02em}
+.s1{right:420px;top:238px;background:#141416;color:#fff;transform:rotate(-10deg)}
+.s2{right:40px;top:212px;background:#d71928;color:#fff;transform:rotate(8deg)}
+.arrow{position:absolute;right:262px;top:470px;z-index:6;width:90px}
+.fixed{position:absolute;right:96px;top:690px;background:#fff;border:3px solid #1f9d55;color:#1f9d55;font-weight:900;font-size:28px;padding:12px 24px;border-radius:40px;transform:rotate(-4deg);z-index:6;box-shadow:0 12px 28px rgba(0,0,0,.15)}
+.rev{position:absolute;left:64px;right:64px;top:790px;background:#fff;border-radius:28px;padding:32px 40px 28px;box-shadow:0 18px 44px rgba(0,0,0,.10);border:2px solid rgba(0,0,0,.06)}
+.rev .top{display:flex;align-items:center;gap:18px}
+.av{width:64px;height:64px;border-radius:50%;background:#141416;color:#fff;font-weight:900;font-size:28px;display:flex;align-items:center;justify-content:center}
+.nm{font-size:28px;font-weight:800}
+.nm small{display:block;font-size:20px;color:#6e6e76;font-weight:600;margin-top:2px}
+.stars{margin-left:auto;color:#f5b301;font-size:36px;letter-spacing:4px}
+.q{font-size:35px;line-height:1.22;font-weight:800;margin-top:18px;letter-spacing:-.01em}
+.q span{background:linear-gradient(transparent 60%,rgba(215,25,40,.22) 60%)}
+.chips{display:flex;gap:14px;margin-top:20px}
+.chip{background:#f7f5f2;border-radius:40px;padding:10px 20px;font-size:21px;font-weight:800;color:#3a3a40}
+.chip b{color:#d71928}
+.foot{position:absolute;left:64px;right:64px;bottom:52px;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid rgba(0,0,0,.1);padding-top:22px}
+.foot .tel{font-size:56px;font-weight:900;letter-spacing:-.01em}
+.foot .addr{font-size:23px;color:#5c5c64;margin-top:6px;font-weight:500}
+.foot .walk{text-align:right;font-size:23px;font-weight:700;color:#d71928;letter-spacing:.08em;text-transform:uppercase;line-height:1.5}
+</style></head>
+<body>
+<div class="grid"></div><div class="glow"></div>
+<svg class="conf" viewBox="0 0 1080 1350">
+ <g opacity=".9">
+  <rect x="620" y="150" width="14" height="26" rx="3" fill="#d4a23a" transform="rotate(25 620 150)"/>
+  <rect x="760" y="120" width="12" height="22" rx="3" fill="#d71928" transform="rotate(-30 760 120)"/>
+  <rect x="900" y="160" width="14" height="26" rx="3" fill="#141416" transform="rotate(40 900 160)"/>
+  <rect x="1010" y="230" width="12" height="22" rx="3" fill="#d4a23a" transform="rotate(-15 1010 230)"/>
+  <circle cx="690" cy="205" r="7" fill="#d71928"/><circle cx="980" cy="120" r="6" fill="#d4a23a"/>
+  <circle cx="1040" cy="420" r="7" fill="#d71928"/><rect x="1030" y="560" width="12" height="22" rx="3" fill="#d4a23a" transform="rotate(30 1030 560)"/>
+  <circle cx="560" cy="700" r="6" fill="#d4a23a"/><rect x="540" y="560" width="12" height="22" rx="3" fill="#d71928" transform="rotate(-35 540 560)"/>
+  <circle cx="1000" cy="740" r="6" fill="#141416"/>
+ </g>
+</svg>
+<div class="logo"><img src="../../_kit/brand/logo_pill.jpg"></div>
+<div class="tag">Whitehall · Columbus</div>
+
+<div class="head">
+  <div class="kicker">Real Google review ⭐</div>
+  <h1>New year.<br><span>No more</span><br>cracks. 🎉</h1>
+  <p class="sub">Leave the crack in 2026. 👋<br><b>Start 2027 with a screen<br>that looks brand new.</b></p>
+</div>
+
+<div class="ph old"><div class="scr"><div class="isl"></div>
+  <div class="dt">Thu, Dec 31</div><div class="yr">2026</div><div class="tm">11:59 PM</div>
+  <svg class="crack" viewBox="0 0 198 428"><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".92">
+  <path d="M120 250 L90 200 L110 140 L80 80 L95 0"/><path d="M120 250 L170 220 L198 230"/><path d="M120 250 L140 320 L125 428"/><path d="M120 250 L60 280 L0 265"/><path d="M90 200 L30 190 L0 160"/><path d="M140 320 L198 350"/><path d="M60 280 L50 360 L20 428"/><path d="M110 140 L170 120"/></g>
+  <circle cx="120" cy="250" r="9" fill="rgba(255,255,255,.7)"/></svg>
+</div></div>
+<div class="ph new"><div class="scr"><div class="isl"></div>
+  <div class="dt">Fri, Jan 1</div><div class="yr">2027</div><div class="tm">12:00 AM</div><div class="spark">✨</div>
+</div></div>
+<div class="stk s1">2026 🥲</div>
+<div class="stk s2">2027 ✨</div>
+<svg class="arrow" viewBox="0 0 90 60"><path d="M6 40 Q40 6 74 26" fill="none" stroke="#d71928" stroke-width="7" stroke-linecap="round"/><path d="M60 14 L78 28 L58 40" fill="none" stroke="#d71928" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="fixed">✓ Looks brand new</div>
+
+<div class="rev">
+  <div class="top"><div class="av">W</div><div class="nm">William F.<small>Google review · cracked screen</small></div><div class="stars">★★★★★</div></div>
+  <p class="q">“They replaced my cracked phone screen quickly and <span>it looks brand new again.</span> The repair was done faster than I expected.”</p>
+  <div class="chips"><div class="chip">⭐ <b>4.9</b> on Google</div><div class="chip">🎁 <b>FREE</b> screen protector with every repair</div></div>
+</div>
+
+<div class="foot">
+  <div><div class="tel">380-271-8085</div><div class="addr">4257 E Main St, Columbus (Whitehall) · Holiday hours? Call ahead</div></div>
+  <div class="walk">Call, text<br>or walk in</div>
+</div>
+</body></html>
